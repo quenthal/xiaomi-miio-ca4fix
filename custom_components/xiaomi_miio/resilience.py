@@ -4,24 +4,37 @@ A single failed poll would otherwise mark the entities unavailable until the
 next successful poll, one update interval later. The wrapper below retries a
 failed device discovery once and keeps the last known state for a few
 consecutive failures before the failure is passed on to the coordinator.
+
+The polling interval can be made longer in the integration options; after a
+failed poll the device is checked again at the default interval.
 """
 
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Callable, Coroutine
+from collections.abc import Callable, Coroutine, Mapping
+from datetime import timedelta
 import logging
 from typing import Any
 
 from construct.core import ConstError
 from miio import DeviceException
+import probatio
 
-from homeassistant.helpers.update_coordinator import UpdateFailed
+from homeassistant.const import CONF_SCAN_INTERVAL
+from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
+
+from .coordinator import UPDATE_INTERVAL
 
 _LOGGER = logging.getLogger(__name__)
 
 DISCOVERY_RETRY_DELAY_SEC = 0.25
 MAX_CONSECUTIVE_UPDATE_FAILURES = 3
+
+# Polling interval option of device config entries, in seconds.
+DEFAULT_SCAN_INTERVAL_SEC = int(UPDATE_INTERVAL.total_seconds())
+MIN_SCAN_INTERVAL_SEC = DEFAULT_SCAN_INTERVAL_SEC
+MAX_SCAN_INTERVAL_SEC = 600
 
 # Communication failures only, so programming errors are not hidden.
 TRANSIENT_UPDATE_EXCEPTIONS = (
@@ -47,6 +60,11 @@ def with_update_grace(
     device_ip = getattr(device, "ip", "unknown")
     last_good_state: Any = None
     consecutive_failures = 0
+    poll_result_listeners: list[Callable[[bool], None]] = []
+
+    def _notify(success: bool) -> None:
+        for listener in poll_result_listeners:
+            listener(success)
 
     async def _fetch_with_discovery_retry() -> Any:
         """Fetch once, with one extra try after a discovery failure."""
@@ -74,6 +92,7 @@ def with_update_grace(
         try:
             state = await _fetch_with_discovery_retry()
         except TRANSIENT_UPDATE_EXCEPTIONS as ex:
+            _notify(False)
             consecutive_failures = min(
                 consecutive_failures + 1, MAX_CONSECUTIVE_UPDATE_FAILURES
             )
@@ -118,6 +137,45 @@ def with_update_grace(
 
         consecutive_failures = 0
         last_good_state = state
+        _notify(True)
         return state
 
+    async_update.add_poll_result_listener = poll_result_listeners.append  # type: ignore[attr-defined]
     return async_update
+
+
+def scan_interval_schema(options: Mapping[str, Any]) -> dict[Any, Any]:
+    """Return the options flow field for the polling interval."""
+    return {
+        probatio.Optional(
+            CONF_SCAN_INTERVAL,
+            default=options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_SEC),
+        ): probatio.All(
+            probatio.Coerce(int),
+            probatio.Range(min=MIN_SCAN_INTERVAL_SEC, max=MAX_SCAN_INTERVAL_SEC),
+        )
+    }
+
+
+def configure_polling(
+    coordinator: DataUpdateCoordinator[Any], options: Mapping[str, Any]
+) -> None:
+    """Poll at the configured interval, but recheck quickly after a failure.
+
+    With a long interval, a failed poll would otherwise leave the last known
+    state in place for several minutes before an outage is noticed. After a
+    failure the coordinator polls at the default interval until the device
+    answers again, so the grace period lasts as long as with default polling.
+    """
+    scan_interval = timedelta(
+        seconds=options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_SEC)
+    )
+    coordinator.update_interval = scan_interval
+    add_listener = getattr(coordinator.update_method, "add_poll_result_listener", None)
+    if add_listener is None or scan_interval <= UPDATE_INTERVAL:
+        return
+
+    def _on_poll_result(success: bool) -> None:
+        coordinator.update_interval = scan_interval if success else UPDATE_INTERVAL
+
+    add_listener(_on_poll_result)

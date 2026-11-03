@@ -45,12 +45,28 @@ handshake, and answers normally a moment later.
    counter. There is no grace before the first successful update after
    start-up.
 
+4. **One handshake instead of one per command (CA4).** The core integration
+   performs a miIO handshake before every command it sends to a CA4, and most
+   `Unable to discover the device` errors come from these handshakes. The CA4
+   now uses python-miio's lazy discovery, as the core integration already does
+   for some fans and purifiers: the handshake is done once and repeated
+   automatically when the device stops answering. The configured host is used
+   directly; there is no network-wide discovery either way.
+5. **Adjustable polling interval.** Settings → Devices & services → Xiaomi
+   Home → the device's entry → **Configure** → *Polling interval (seconds)*,
+   15–600 s (default 15 s, as in core). After a failed poll the device is
+   checked again every 15 seconds until it answers, so an outage is still
+   noticed within about 45 seconds even with a long interval. State changes
+   made outside Home Assistant (buttons on the device, the Mi Home app) show up
+   one polling interval later.
+
 Only communication errors are tolerated (`DeviceException`, timeouts,
 `OSError`, `ConstError`); programming errors still surface normally.
 
 The changes live in `miio_patch.py` and `resilience.py`. The core code itself
-is only changed where they are wired in, which keeps updates to new Home
-Assistant releases simple.
+is only changed where they are wired in (plus the CA4 entry in the lazy
+discovery list and the polling interval option), which keeps updates to new
+Home Assistant releases simple.
 
 ## Installation
 
@@ -110,7 +126,8 @@ so do not post them publicly without redacting.
 - **Stale state during the grace period.** If a command succeeds but the next
   poll fails, the UI can show the previous value for up to two polls.
   Automations reacting to the humidifier's sensors may see a value up to about
-  45 seconds old during an outage.
+  45 seconds old during an outage, plus the polling interval if it was
+  lengthened.
 - **Not updated with Home Assistant.** A custom integration shadows the
   built-in one, so Home Assistant updates do not update it. A new release of
   this repository is needed for each Home Assistant release that changes the

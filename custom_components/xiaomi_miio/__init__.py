@@ -75,7 +75,7 @@ from .const import (
 from .coordinator import UPDATE_INTERVAL, GatewayDeviceCoordinator
 from .gateway import ConnectXiaomiGateway
 from .miio_patch import install_patch
-from .resilience import with_update_grace
+from .resilience import configure_polling, with_update_grace
 from .services import async_setup_services
 from .typing import XiaomiMiioConfigEntry, XiaomiMiioRuntimeData
 
@@ -134,6 +134,9 @@ LAZY_DISCOVER_FOR_MODEL = {
     "zhimi.fan.za5": True,
     "zhimi.airpurifier.za1": True,
     "dmaker.fan.1c": True,
+    # Handshake once instead of before every command; python-miio repeats
+    # the handshake when the device stops answering.
+    "zhimi.humidifier.ca4": True,
 }
 
 
@@ -405,6 +408,7 @@ async def async_create_miio_device_and_coordinator(
         # Polling interval. Will only be polled if there are subscribers.
         update_interval=UPDATE_INTERVAL,
     )
+    configure_polling(coordinator, entry.options)
 
     # Trigger first data fetch
     await coordinator.async_config_entry_first_refresh()

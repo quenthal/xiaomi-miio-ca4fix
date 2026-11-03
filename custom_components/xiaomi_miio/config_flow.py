@@ -37,6 +37,7 @@ from .const import (
     SetupException,
 )
 from .device import ConnectXiaomiDevice
+from .resilience import scan_interval_schema
 from .typing import XiaomiMiioConfigEntry
 
 _LOGGER = logging.getLogger(__name__)
@@ -97,6 +98,10 @@ class OptionsFlowHandler(OptionsFlowWithReload):
                 ): bool
             }
         )
+        if self.config_entry.data.get(CONF_FLOW_TYPE) == CONF_DEVICE:
+            settings_schema = settings_schema.extend(
+                scan_interval_schema(self.config_entry.options)
+            )
 
         return self.async_show_form(
             step_id="init", data_schema=settings_schema, errors=errors

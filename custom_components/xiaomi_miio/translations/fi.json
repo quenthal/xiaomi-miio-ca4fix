@@ -308,5 +308,17 @@
             "description": "Pys\u00e4ytt\u00e4\u00e4 p\u00f6lynimurin kauko-ohjaustilan.",
             "name": "Imurin kauko-ohjauksen pys\u00e4ytys"
         }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "data": {
+                    "scan_interval": "Kyselyv\u00e4li (sekuntia)"
+                },
+                "data_description": {
+                    "scan_interval": "Kuinka usein laitteen tila luetaan, 15\u2013600 sekuntia. Ep\u00e4onnistuneen lukukerran j\u00e4lkeen laite tarkistetaan 15 sekunnin v\u00e4lein, kunnes se vastaa."
+                }
+            }
+        }
     }
 }

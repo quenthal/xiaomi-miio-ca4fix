@@ -9,8 +9,12 @@ Version 2.0. Copyright the Home Assistant authors and contributors.
 The integration was imported unmodified from Home Assistant Core 2026.10.4.
 Changes made in this project:
 
-- custom_components/xiaomi_miio/__init__.py: installs the miIO protocol patch
-  and wraps the default coordinator update method.
+- custom_components/xiaomi_miio/__init__.py: installs the miIO protocol patch,
+  wraps the default coordinator update method, enables lazy discovery for
+  zhimi.humidifier.ca4 and applies the polling interval option.
+- custom_components/xiaomi_miio/config_flow.py: polling interval option.
+- custom_components/xiaomi_miio/strings.json and translations/en.json,
+  translations/fi.json: texts for the polling interval option.
 - custom_components/xiaomi_miio/manifest.json: custom integration version,
   code owner and repository links.
 - custom_components/xiaomi_miio/translations/: generated translation files

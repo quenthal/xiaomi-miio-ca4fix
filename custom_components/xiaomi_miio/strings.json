@@ -321,7 +321,11 @@
     "step": {
       "init": {
         "data": {
-          "cloud_subdevices": "Use Xiaomi Home service to get connected subdevices"
+          "cloud_subdevices": "Use Xiaomi Home service to get connected subdevices",
+          "scan_interval": "Polling interval (seconds)"
+        },
+        "data_description": {
+          "scan_interval": "How often the device state is read, 15–600 seconds. After a failed read the device is checked again every 15 seconds until it answers."
         }
       }
     }
