@@ -78,13 +78,6 @@
                 }
             }
         },
-        "switch_set_power_price": {
-            "fields": {
-                "mode": {
-                    "name": "\u0420\u0435\u0436\u0438\u043c"
-                }
-            }
-        },
         "vacuum_clean_zone": {
             "fields": {
                 "zone": {

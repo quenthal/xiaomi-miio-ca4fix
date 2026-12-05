@@ -4,6 +4,7 @@
             "already_configured": "Ure\u0111aj je ve\u0107 pode\u0161en",
             "incomplete_info": "Nepotpune informacije za pode\u0161avanje ure\u0111aja \u2013 nije naveden host ili token.",
             "not_xiaomi_miio": "Ure\u0111aj (jo\u0161) nije podr\u017ean od strane Xiaomi Home integracije.",
+            "unique_id_mismatch": "Ure\u0111aj na ovoj adresi nije onaj koji je prvobitno pode\u0161en.",
             "unknown": "Neo\u010dekivana gre\u0161ka"
         },
         "error": {
@@ -11,6 +12,7 @@
             "cloud_credentials_incomplete": "Pristupni podaci nisu potpuni; unesite korisni\u010dko ime, lozinku i region servera",
             "cloud_login_error": "Prijava na Xiaomi Home nije uspela, proverite pristupne podatke.",
             "cloud_no_devices": "Nijedan ure\u0111aj nije prona\u0111en u ovom Xiaomi Home nalogu.",
+            "unknown": "Neo\u010dekivana gre\u0161ka",
             "unknown_device": "Model ure\u0111aja nije poznat, nije mogu\u0107e podesiti ure\u0111aj pomo\u0107u konfiguracionog toka.",
             "wrong_token": "Gre\u0161ka kontrolne sume, pogre\u0161an token"
         },
@@ -40,6 +42,13 @@
             "reauth_confirm": {
                 "description": "Xiaomi Home integracija mora ponovo da potvrdi tvoj nalog kako bi a\u017eurirala tokene ili dodala nedostaju\u0107e pristupne podatke.",
                 "title": "Prijava je istekla za {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "IP adresa",
+                    "token": "API token"
+                },
+                "description": "Bi\u0107e vam potreban API token od 32 karaktera, pogledajte {retrieving_token_url} za uputstva. Imajte na umu da se ovaj API token razlikuje od klju\u010da koji koristi Xiaomi Aqara integracija."
             },
             "select": {
                 "data": {
@@ -314,6 +323,14 @@
             }
         }
     },
+    "exceptions": {
+        "invalid_fan_speed": {
+            "message": "Brzina ventilatora {fan_speed} nije prepoznata. Va\u017ee\u0107e brzine su: {fan_speeds}."
+        },
+        "unsupported_model": {
+            "message": "Nepodr\u017eani model Xiaomi Miio ure\u0111aja: {model}"
+        }
+    },
     "options": {
         "error": {
             "cloud_credentials_incomplete": "Pristupni podaci nisu potpuni; unesite korisni\u010dko ime, lozinku i region servera"
@@ -329,21 +346,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "Resetuje trajanje i upotrebu filtera",
-            "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta u Xiaomi Home integraciji.",
-                    "name": "ID entiteta"
-                }
-            },
             "name": "Resetuj filter ventilatora"
         },
         "fan_set_extra_features": {
             "description": "Manipuli\u0161e registrom skladi\u0161ta koji ogla\u0161ava dodatne funkcije. Aplikacija Mi Home procenjuje vrednost. Funkcija \u2018Turbo re\u017eim\u2019 se otklju\u010dava kada je vrednost 1.",
             "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta u Xiaomi Home integraciji.",
-                    "name": "ID entiteta"
-                },
                 "features": {
                     "description": "Ceo broj,.vrednosti su 0 (podrazumevano) i 1 (turbo re\u017eim).",
                     "name": "Funkcije"
@@ -353,71 +360,31 @@
         },
         "light_eyecare_mode_off": {
             "description": "Isklju\u010duje re\u017eim za\u0161tite o\u010diju na lampi (samo EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta nad kojim se izvr\u0161ava akcija.",
-                    "name": "ID entiteta"
-                }
-            },
             "name": "Isklju\u010di re\u017eim za\u0161tite o\u010diju"
         },
         "light_eyecare_mode_on": {
             "description": "Uklju\u010duje re\u017eim za\u0161tite o\u010diju na lampi (samo za EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta nad kojim se izvr\u0161ava akcija.",
-                    "name": "ID entiteta"
-                }
-            },
             "name": "Uklju\u010di re\u017eim za\u0161tite o\u010diju"
         },
         "light_night_light_mode_off": {
             "description": "Isklju\u010duje re\u017eim no\u0107nog svetla na lampi (samo za EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta nad kojim se izvr\u0161ava akcija.",
-                    "name": "ID entiteta"
-                }
-            },
             "name": "Isklju\u010di re\u017eim no\u0107nog svetla"
         },
         "light_night_light_mode_on": {
             "description": "Uklju\u010duje re\u017eim no\u0107nog svetla na lampi (samo za EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta nad kojim se izvr\u0161ava akcija.",
-                    "name": "ID entiteta"
-                }
-            },
             "name": "Uklju\u010di re\u017eim no\u0107nog svetla"
         },
         "light_reminder_off": {
             "description": "Onemogu\u0107ava podsetnik/obave\u0161tenje za zamor o\u010diju (samo za EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta nad kojim se izvr\u0161ava akcija.",
-                    "name": "ID entiteta"
-                }
-            },
             "name": "Podsetnik za svetlo isklju\u010den"
         },
         "light_reminder_on": {
             "description": "Omogu\u0107ava podsetnik/obave\u0161tenje za zamor o\u010diju (samo za EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta nad kojim se izvr\u0161ava akcija.",
-                    "name": "ID entiteta"
-                }
-            },
             "name": "Podsetnik za svetlo uklju\u010den"
         },
         "light_set_delayed_turn_off": {
             "description": "Pode\u0161ava odlo\u017eeno isklju\u010divanje svetla.",
             "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta svetla.",
-                    "name": "ID entiteta"
-                },
                 "time_period": {
                     "description": "Vremenski period za odlo\u017eeno isklju\u010divanje.",
                     "name": "Vremenski period"
@@ -428,10 +395,6 @@
         "light_set_scene": {
             "description": "Postavlja fiksnu scenu.",
             "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta svetla.",
-                    "name": "ID entiteta"
-                },
                 "scene": {
                     "description": "Broj fiksne scene.",
                     "name": "Scena"
@@ -464,10 +427,6 @@
         "switch_set_power_mode": {
             "description": "Postavlja re\u017eim napajanja.",
             "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta u Xiaomi Home integraciji.",
-                    "name": "ID entiteta"
-                },
                 "mode": {
                     "description": "Re\u017eim napajanja.",
                     "name": "Re\u017eim"
@@ -478,35 +437,19 @@
         "switch_set_power_price": {
             "description": "Postavlja cenu elektri\u010dne energije.",
             "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta u Xiaomi Home integraciji.",
-                    "name": "ID entiteta"
-                },
-                "mode": {
+                "price": {
                     "description": "Cena elektri\u010dne energije.",
-                    "name": "Re\u017eim"
+                    "name": "Cena"
                 }
             },
             "name": "Prekida\u010d za posavljanje cene elektri\u010dne energije"
         },
         "switch_set_wifi_led_off": {
             "description": "Isklju\u010duje Wi-Fi LED indikator na prekida\u010du.",
-            "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta u Xiaomi Home integraciji.",
-                    "name": "ID entiteta"
-                }
-            },
             "name": "Isklju\u010di Wi-Fi LED"
         },
         "switch_set_wifi_led_on": {
             "description": "Uklju\u010duje Wi-Fi LED indikator na prekida\u010du.",
-            "fields": {
-                "entity_id": {
-                    "description": "Naziv entiteta u Xiaomi Home integraciji.",
-                    "name": "ID entiteta"
-                }
-            },
             "name": "Prekida\u010d za uklju\u010divanje Wi-Fi LED indikatora"
         },
         "vacuum_clean_segment": {

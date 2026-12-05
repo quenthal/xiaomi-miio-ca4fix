@@ -4,6 +4,7 @@
             "already_configured": "Za\u0159\u00edzen\u00ed je ji\u017e nastaveno",
             "incomplete_info": "Ne\u00fapln\u00e9 informace pro nastaven\u00ed za\u0159\u00edzen\u00ed, chyb\u00ed hostitel nebo token.",
             "not_xiaomi_miio": "Za\u0159\u00edzen\u00ed (zat\u00edm) nen\u00ed podporov\u00e1no integrac\u00ed Xiaomi Home.",
+            "unique_id_mismatch": "Za\u0159\u00edzen\u00ed na t\u00e9to adrese nen\u00ed za\u0159\u00edzen\u00ed, kter\u00e9 bylo p\u016fvodn\u011b nastaveno.",
             "unknown": "Neo\u010dek\u00e1van\u00e1 chyba"
         },
         "error": {
@@ -11,6 +12,7 @@
             "cloud_credentials_incomplete": "P\u0159ihla\u0161ovac\u00ed \u00fadaje nejsou \u00fapln\u00e9, vypl\u0148te u\u017eivatelsk\u00e9 jm\u00e9no, heslo a region.",
             "cloud_login_error": "Nelze se p\u0159ihl\u00e1sit do Xiaomi Home, zkontrolujte p\u0159ihla\u0161ovac\u00ed \u00fadaje.",
             "cloud_no_devices": "V tomto cloudov\u00e9m \u00fa\u010dtu Xiaomi Home nebyla nalezena \u017e\u00e1dn\u00e1 za\u0159\u00edzen\u00ed.",
+            "unknown": "Neo\u010dek\u00e1van\u00e1 chyba",
             "unknown_device": "Model za\u0159\u00edzen\u00ed nen\u00ed zn\u00e1m, nastaven\u00ed za\u0159\u00edzen\u00ed nen\u00ed mo\u017en\u00e9 dokon\u010dit.",
             "wrong_token": "Chyba kontroln\u00edho sou\u010dtu, \u0161patn\u00fd token."
         },
@@ -40,6 +42,13 @@
             "reauth_confirm": {
                 "description": "Integrace Xiaomi Home pot\u0159ebuje znovu ov\u011b\u0159it v\u00e1\u0161 \u00fa\u010det, aby bylo mo\u017en\u00e9 aktualizovat tokeny nebo p\u0159idat chyb\u011bj\u00edc\u00ed p\u0159ihla\u0161ovac\u00ed \u00fadaje.",
                 "title": "Platnost ov\u011b\u0159en\u00ed pro {name} vypr\u0161ela"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "IP adresa",
+                    "token": "Token API"
+                },
+                "description": "Budete pot\u0159ebovat 32 znakov\u00fd API token. Pokyny naleznete na {retrieving_token_url}. Upozor\u0148ujeme, \u017ee tento token se li\u0161\u00ed od kl\u00ed\u010de pou\u017e\u00edvan\u00e9ho v integraci Xiaomi Aqara."
             },
             "select": {
                 "data": {
@@ -314,6 +323,14 @@
             }
         }
     },
+    "exceptions": {
+        "invalid_fan_speed": {
+            "message": "Rychlost ventil\u00e1toru {fan_speed} nen\u00ed rozpozn\u00e1na. Platn\u00e9 rychlosti jsou: {fan_speeds}."
+        },
+        "unsupported_model": {
+            "message": "Nepodporovan\u00fd model za\u0159\u00edzen\u00ed Xiaomi Miio: {model}"
+        }
+    },
     "options": {
         "error": {
             "cloud_credentials_incomplete": "P\u0159ihla\u0161ovac\u00ed \u00fadaje nejsou \u00fapln\u00e9, vypl\u0148te u\u017eivatelsk\u00e9 jm\u00e9no, heslo a region."
@@ -329,21 +346,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "Resetuje \u017eivotnost a pou\u017eit\u00ed filtru.",
-            "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity Xiaomi Home.",
-                    "name": "ID entity"
-                }
-            },
             "name": "Resetovat filtr ventil\u00e1toru"
         },
         "fan_set_extra_features": {
             "description": "Manipuluje s registrem \u00falo\u017ei\u0161t\u011b, kter\u00fd inzeruje dal\u0161\u00ed funkce. Aplikace Mi Home vyhodnot\u00ed hodnotu. P\u0159i hodnot\u011b 1 se v aplikaci odemkne funkce zvan\u00e1 \"re\u017eim turbo\".",
             "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity Xiaomi Home.",
-                    "name": "ID entity"
-                },
                 "features": {
                     "description": "Cel\u00e9 \u010d\u00edslo, zn\u00e1m\u00e9 hodnoty jsou 0 (v\u00fdchoz\u00ed) a 1 (re\u017eim turbo).",
                     "name": "Funkce"
@@ -353,71 +360,31 @@
         },
         "light_eyecare_mode_off": {
             "description": "Vypne re\u017eim p\u00e9\u010de o o\u010di (JEN EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity, se kterou se m\u00e1 pracovat.",
-                    "name": "ID entity"
-                }
-            },
             "name": "Re\u017eim p\u00e9\u010de o o\u010di je vypnut\u00fd"
         },
         "light_eyecare_mode_on": {
             "description": "Zapne re\u017eim p\u00e9\u010de o o\u010di (JEN EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity, se kterou se m\u00e1 pracovat.",
-                    "name": "ID entity"
-                }
-            },
             "name": "Re\u017eim p\u00e9\u010de o o\u010di je zapnut\u00fd"
         },
         "light_night_light_mode_off": {
             "description": "Vypne re\u017eim no\u010dn\u00edho sv\u011btla (JEN EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity, se kterou se m\u00e1 pracovat.",
-                    "name": "ID entity"
-                }
-            },
             "name": "Re\u017eim no\u010dn\u00edho sv\u011btla je vypnut\u00fd"
         },
         "light_night_light_mode_on": {
             "description": "Zapne re\u017eim no\u010dn\u00edho sv\u011btla (JEN EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity, se kterou se m\u00e1 pracovat.",
-                    "name": "ID entity"
-                }
-            },
             "name": "Re\u017eim no\u010dn\u00edho sv\u011btla je zapnut\u00fd"
         },
         "light_reminder_off": {
             "description": "Zak\u00e1\u017ee upozorn\u011bn\u00ed na \u00fanavu o\u010di (jen EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity, se kterou se m\u00e1 pracovat.",
-                    "name": "ID entity"
-                }
-            },
             "name": "P\u0159ipom\u00ednka sv\u011btla je vypnut\u00e1"
         },
         "light_reminder_on": {
             "description": "Povol\u00ed upozorn\u011bn\u00ed na \u00fanavu o\u010di (jen EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity, se kterou se m\u00e1 pracovat.",
-                    "name": "ID entity"
-                }
-            },
             "name": "P\u0159ipom\u00ednka sv\u011btla je zapnut\u00e1"
         },
         "light_set_delayed_turn_off": {
             "description": "Nastav\u00ed zpo\u017ed\u011bn\u00e9 vypnut\u00ed sv\u011btla.",
             "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity sv\u011btla.",
-                    "name": "ID entity"
-                },
                 "time_period": {
                     "description": "\u010casov\u00e9 obdob\u00ed pro zpo\u017ed\u011bn\u00e9 vypnut\u00ed.",
                     "name": "\u010casov\u00e9 obdob\u00ed"
@@ -428,10 +395,6 @@
         "light_set_scene": {
             "description": "Nastav\u00ed pevnou sc\u00e9nu.",
             "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity sv\u011btla.",
-                    "name": "ID entity"
-                },
                 "scene": {
                     "description": "\u010c\u00edslo pevn\u00e9 sc\u00e9ny.",
                     "name": "Sc\u00e9na"
@@ -464,10 +427,6 @@
         "switch_set_power_mode": {
             "description": "Nastav\u00ed re\u017eim nap\u00e1jen\u00ed.",
             "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity Xiaomi Home.",
-                    "name": "ID entity"
-                },
                 "mode": {
                     "description": "Re\u017eim nap\u00e1jen\u00ed.",
                     "name": "Re\u017eim"
@@ -478,35 +437,19 @@
         "switch_set_power_price": {
             "description": "Nastav\u00ed cenu energie.",
             "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity Xiaomi Home.",
-                    "name": "ID entity"
-                },
-                "mode": {
+                "price": {
                     "description": "Cena energie.",
-                    "name": "Re\u017eim"
+                    "name": "Cena"
                 }
             },
             "name": "Nastavit cenu energie"
         },
         "switch_set_wifi_led_off": {
             "description": "Vypne indik\u00e1tor Wi-Fi switche.",
-            "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity Xiaomi Home.",
-                    "name": "ID entity"
-                }
-            },
             "name": "Vypnout indik\u00e1tor Wi-Fi"
         },
         "switch_set_wifi_led_on": {
             "description": "Zapne indik\u00e1tor Wi-Fi switche.",
-            "fields": {
-                "entity_id": {
-                    "description": "N\u00e1zev entity Xiaomi Home.",
-                    "name": "ID entity"
-                }
-            },
             "name": "Zapne indik\u00e1tor Wi-Fi."
         },
         "vacuum_clean_segment": {

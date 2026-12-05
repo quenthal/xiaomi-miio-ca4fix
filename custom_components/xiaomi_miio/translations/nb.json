@@ -129,13 +129,6 @@
                 }
             }
         },
-        "switch_set_power_price": {
-            "fields": {
-                "mode": {
-                    "name": "Modus"
-                }
-            }
-        },
         "vacuum_remote_control_move": {
             "fields": {
                 "duration": {

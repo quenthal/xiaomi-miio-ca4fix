@@ -7,7 +7,7 @@ Smartmi/Zhimi evaporative humidifier `zhimi.humidifier.ca4`, but the update
 tolerance applies to every device that uses the integration's default status
 polling.
 
-It is the unmodified core integration from Home Assistant **2026.10.4** plus a
+It is the unmodified core integration from Home Assistant **2026.12.0** plus a
 small, isolated set of changes. Because it keeps the `xiaomi_miio` domain,
 Home Assistant uses your existing configuration: config entries, tokens,
 devices, entity IDs, automations and dashboards stay as they are.
@@ -148,8 +148,10 @@ config entries.
 ## Versioning
 
 Versions are `<Home Assistant base version>-ca4fix.<n>`, for example
-`2026.10.4-ca4fix.1`. The git history keeps the unmodified upstream import in
-its own commit, followed by the changes in this project.
+`2026.12.0-ca4fix.1`. The unmodified upstream imports are kept on the
+`upstream` branch, one commit per Home Assistant release, and merged into
+`main`, so the changes made in this project are always the diff between the
+two branches.
 
 ## Development
 

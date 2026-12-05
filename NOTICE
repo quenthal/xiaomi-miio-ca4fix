@@ -6,7 +6,8 @@ This product is a modified copy of the Xiaomi Miio integration
 https://github.com/home-assistant/core, licensed under the Apache License,
 Version 2.0. Copyright the Home Assistant authors and contributors.
 
-The integration was imported unmodified from Home Assistant Core 2026.10.4.
+The integration is based on the unmodified integration from Home Assistant
+Core 2026.12.0 (first imported from 2026.10.4).
 Changes made in this project:
 
 - custom_components/xiaomi_miio/__init__.py: installs the miIO protocol patch,
@@ -16,9 +17,9 @@ Changes made in this project:
 - custom_components/xiaomi_miio/strings.json and translations/en.json,
   translations/fi.json: texts for the polling interval option.
 - custom_components/xiaomi_miio/manifest.json: custom integration version,
-  code owner and repository links.
+  code owner, repository links and minimum requirement versions.
 - custom_components/xiaomi_miio/translations/: generated translation files
-  copied from the Home Assistant Core 2026.10.4 release package.
+  copied from the Home Assistant Core release package.
 - custom_components/xiaomi_miio/miio_patch.py: new file.
 - custom_components/xiaomi_miio/resilience.py: new file.
 

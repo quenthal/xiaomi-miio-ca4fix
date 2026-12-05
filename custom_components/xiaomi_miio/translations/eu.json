@@ -107,78 +107,6 @@
         }
     },
     "services": {
-        "fan_reset_filter": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "fan_set_extra_features": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "light_eyecare_mode_off": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "light_eyecare_mode_on": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "light_night_light_mode_off": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "light_night_light_mode_on": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "light_reminder_off": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "light_reminder_on": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "light_set_delayed_turn_off": {
-            "fields": {
-                "entity_id": {
-                    "description": "Argi-entitatearen izena",
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "light_set_scene": {
-            "fields": {
-                "entity_id": {
-                    "description": "Argi-entitatearen izena",
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
         "remote_learn_command": {
             "fields": {
                 "timeout": {
@@ -188,35 +116,8 @@
         },
         "switch_set_power_mode": {
             "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                },
                 "mode": {
                     "name": "Modua"
-                }
-            }
-        },
-        "switch_set_power_price": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                },
-                "mode": {
-                    "name": "Modua"
-                }
-            }
-        },
-        "switch_set_wifi_led_off": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
-                }
-            }
-        },
-        "switch_set_wifi_led_on": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entitatearen IDa"
                 }
             }
         },

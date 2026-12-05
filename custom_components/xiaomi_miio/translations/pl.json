@@ -85,6 +85,9 @@
             }
         },
         "sensor": {
+            "air_quality": {
+                "name": "Jako\u015b\u0107 powietrza"
+            },
             "area": {
                 "name": "Ostatnio wyczyszczony obszar"
             },
@@ -118,13 +121,6 @@
     },
     "services": {
         "switch_set_power_mode": {
-            "fields": {
-                "mode": {
-                    "name": "Tryb"
-                }
-            }
-        },
-        "switch_set_power_price": {
             "fields": {
                 "mode": {
                     "name": "Tryb"

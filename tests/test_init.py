@@ -10,7 +10,7 @@ from miio import DeviceException
 from miio.integrations.humidifier.zhimi.airhumidifier_miot import OperationMode
 from miio.miioprotocol import MiIOProtocol
 import pytest
-from pytest_homeassistant_custom_component.common import (
+from pytest_homeassistant.common import (
     MockConfigEntry,
     async_fire_time_changed,
 )
@@ -217,3 +217,13 @@ async def test_fast_recheck_after_failed_poll(
     await hass.async_block_till_done()
     assert hass.states.get(ENTITY_ID).state == STATE_ON
     assert coordinator.update_interval == timedelta(seconds=120)
+
+
+async def test_setup_logs_no_deprecation_warnings(
+    hass: HomeAssistant, mock_ca4: MagicMock, caplog: pytest.LogCaptureFixture
+) -> None:
+    """Setup uses no deprecated Home Assistant APIs."""
+    await _setup(hass)
+
+    assert "deprecated" not in caplog.text
+    assert "DeviceInfo[" not in caplog.text
