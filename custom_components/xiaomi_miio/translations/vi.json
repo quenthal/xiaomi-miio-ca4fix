@@ -42,20 +42,9 @@
         "light_reminder_on": {
             "description": "B\u1eadt ch\u1ee9c n\u0103ng nh\u1eafc nh\u1edf/th\u00f4ng b\u00e1o t\u00ecnh tr\u1ea1ng m\u1ecfi m\u1eaft (CH\u1ec8 C\u00d3 \u0110\u00c8N EYECARE SMART LAMP 2)."
         },
-        "light_set_delayed_turn_off": {
-            "fields": {
-                "entity_id": {
-                    "description": "T\u00ean c\u1ee7a th\u1ef1c th\u1ec3 \u0111\u00e8n."
-                }
-            }
-        },
         "light_set_scene": {
             "description": "\u0110\u1eb7t m\u1ed9t c\u1ea3nh c\u1ed1 \u0111\u1ecbnh.",
             "fields": {
-                "entity_id": {
-                    "description": "T\u00ean c\u1ee7a th\u1ef1c th\u1ec3 \u0111\u00e8n.",
-                    "name": "ID th\u1ef1c th\u1ec3"
-                },
                 "scene": {
                     "description": "S\u1ed1 c\u1ea3nh c\u1ed1 \u0111\u1ecbnh.",
                     "name": "C\u1ea3nh"

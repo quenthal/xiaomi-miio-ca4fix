@@ -4,6 +4,7 @@
             "already_configured": "El dispositivo ya est\u00e1 configurado",
             "incomplete_info": "Informaci\u00f3n incompleta para configurar el dispositivo, no se proporcion\u00f3 host ni token.",
             "not_xiaomi_miio": "El dispositivo no es (todav\u00eda) compatible con la integraci\u00f3n de Xiaomi Home.",
+            "unique_id_mismatch": "El dispositivo de esta direcci\u00f3n no es el que se configur\u00f3 originalmente.",
             "unknown": "Error inesperado"
         },
         "error": {
@@ -11,6 +12,7 @@
             "cloud_credentials_incomplete": "Credenciales incompletas, por favor, completa nombre de usuario, contrase\u00f1a y regi\u00f3n del servidor",
             "cloud_login_error": "No se pudo iniciar sesi\u00f3n en Xiaomi Home, verifica las credenciales.",
             "cloud_no_devices": "No se encontraron dispositivos en esta cuenta de Xiaomi Home.",
+            "unknown": "Error inesperado",
             "unknown_device": "Se desconoce el modelo del dispositivo, no se puede configurar el dispositivo mediante el flujo de configuraci\u00f3n.",
             "wrong_token": "Error de suma de comprobaci\u00f3n, token err\u00f3neo"
         },
@@ -40,6 +42,13 @@
             "reauth_confirm": {
                 "description": "La integraci\u00f3n de Xiaomi Home necesita volver a autenticar tu cuenta para actualizar los tokens o a\u00f1adir credenciales que faltan.",
                 "title": "Autenticaci\u00f3n caducada para {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Direcci\u00f3n IP",
+                    "token": "Token API"
+                },
+                "description": "Necesitar\u00e1s el token de API de 32 caracteres; consulta {retrieving_token_url} para obtener instrucciones. Por favor, ten en cuenta que este token de API es diferente de la clave utilizada por la integraci\u00f3n de Xiaomi Aqara."
             },
             "select": {
                 "data": {
@@ -314,6 +323,14 @@
             }
         }
     },
+    "exceptions": {
+        "invalid_fan_speed": {
+            "message": "No se reconoce la velocidad del ventilador {fan_speed}. Las velocidades v\u00e1lidas son: {fan_speeds}."
+        },
+        "unsupported_model": {
+            "message": "Modelo de dispositivo Xiaomi Miio no compatible: {model}"
+        }
+    },
     "options": {
         "error": {
             "cloud_credentials_incomplete": "Credenciales incompletas, por favor, completa nombre de usuario, contrase\u00f1a y regi\u00f3n del servidor"
@@ -329,21 +346,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "Restablece la vida \u00fatil y el uso del filtro.",
-            "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad Xiaomi Home.",
-                    "name": "ID de entidad"
-                }
-            },
             "name": "Reiniciar filtro del ventilador"
         },
         "fan_set_extra_features": {
             "description": "Manipula un registro de almacenamiento que anuncia funciones adicionales. La aplicaci\u00f3n Mi Home eval\u00faa el valor. Una caracter\u00edstica llamada \"modo turbo\" se desbloquea en la aplicaci\u00f3n en el valor 1.",
             "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad Xiaomi Home.",
-                    "name": "ID de entidad"
-                },
                 "features": {
                     "description": "Entero, los valores conocidos son 0 (predeterminado) y 1 (modo turbo).",
                     "name": "Caracter\u00edsticas"
@@ -353,71 +360,31 @@
         },
         "light_eyecare_mode_off": {
             "description": "Apaga el modo de cuidado ocular de una luz (SOLO L\u00c1MPARA INTELIGENTE EYECARE 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad sobre la que actuar.",
-                    "name": "ID de entidad"
-                }
-            },
             "name": "Modo de cuidado de la vista de la luz desactivado"
         },
         "light_eyecare_mode_on": {
             "description": "Enciende el modo de cuidado ocular de una luz (SOLO L\u00c1MPARA INTELIGENTE EYECARE 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad sobre la que actuar.",
-                    "name": "ID de entidad"
-                }
-            },
             "name": "Modo de cuidado de la vista de la luz activado"
         },
         "light_night_light_mode_off": {
             "description": "Apaga el modo de luz nocturna de una luz (SOLO EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad sobre la que actuar.",
-                    "name": "ID de entidad"
-                }
-            },
             "name": "Modo de luz nocturna desactivado"
         },
         "light_night_light_mode_on": {
             "description": "Enciende el modo de luz nocturna de una luz (SOLO EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad sobre la que actuar.",
-                    "name": "ID de entidad"
-                }
-            },
             "name": "Modo de luz nocturna activado"
         },
         "light_reminder_off": {
             "description": "Deshabilita el recordatorio/notificaci\u00f3n de fatiga ocular (SOLO EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad sobre la que actuar.",
-                    "name": "ID de entidad"
-                }
-            },
             "name": "Recordatorio de luz apagado"
         },
         "light_reminder_on": {
             "description": "Habilita el recordatorio/notificaci\u00f3n de fatiga ocular (SOLO EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad sobre la que actuar.",
-                    "name": "ID de entidad"
-                }
-            },
             "name": "Recordatorio de luz encendido"
         },
         "light_set_delayed_turn_off": {
             "description": "Establece una espera antes del apagado de una luz.",
             "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad de luz.",
-                    "name": "ID de entidad"
-                },
                 "time_period": {
                     "description": "Periodo de tiempo para el apagado diferido.",
                     "name": "Periodo de tiempo"
@@ -428,10 +395,6 @@
         "light_set_scene": {
             "description": "Establece una escena fija.",
             "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad de luz.",
-                    "name": "ID de entidad"
-                },
                 "scene": {
                     "description": "N\u00famero de la escena fijada.",
                     "name": "Escena"
@@ -464,10 +427,6 @@
         "switch_set_power_mode": {
             "description": "Establece el modo de energ\u00eda.",
             "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad Xiaomi Home.",
-                    "name": "ID de entidad"
-                },
                 "mode": {
                     "description": "Modo de alimentaci\u00f3n.",
                     "name": "Modo"
@@ -478,35 +437,19 @@
         "switch_set_power_price": {
             "description": "Establece el precio de la energ\u00eda.",
             "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad Xiaomi Home.",
-                    "name": "ID de entidad"
-                },
-                "mode": {
+                "price": {
                     "description": "Precio de la energ\u00eda.",
-                    "name": "Modo"
+                    "name": "Precio"
                 }
             },
             "name": "Precio de la potencia del interruptor"
         },
         "switch_set_wifi_led_off": {
             "description": "Apaga el LED de Wi-Fi de un interruptor.",
-            "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad Xiaomi Home.",
-                    "name": "ID de entidad"
-                }
-            },
             "name": "Apagar el indicador LED Wi-Fi"
         },
         "switch_set_wifi_led_on": {
             "description": "Enciende el LED de Wi-Fi de un interruptor.",
-            "fields": {
-                "entity_id": {
-                    "description": "Nombre de la entidad Xiaomi Home.",
-                    "name": "ID de entidad"
-                }
-            },
             "name": "Encender el indicador LED Wi-Fi"
         },
         "vacuum_clean_segment": {

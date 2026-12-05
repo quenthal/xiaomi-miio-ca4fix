@@ -4,6 +4,7 @@
             "already_configured": "Ger\u00e4t ist bereits konfiguriert",
             "incomplete_info": "Unvollst\u00e4ndige Informationen zur Einrichtung des Ger\u00e4ts, kein Host oder Token geliefert.",
             "not_xiaomi_miio": "Ger\u00e4t wird von der Xiaomi Home-Integration (noch) nicht unterst\u00fctzt.",
+            "unique_id_mismatch": "Das Ger\u00e4t unter dieser Adresse ist nicht das urspr\u00fcnglich eingerichtete Ger\u00e4t.",
             "unknown": "Unerwarteter Fehler"
         },
         "error": {
@@ -11,6 +12,7 @@
             "cloud_credentials_incomplete": "Anmeldedaten unvollst\u00e4ndig, bitte Benutzernamen, Passwort und Serverregion eingeben",
             "cloud_login_error": "Anmeldung bei Xiaomi Home nicht m\u00f6glich, \u00fcberpr\u00fcfe die Anmeldedaten.",
             "cloud_no_devices": "Keine Ger\u00e4te in diesem Xiaomi Home-Konto gefunden.",
+            "unknown": "Unerwarteter Fehler",
             "unknown_device": "Das Ger\u00e4temodell ist nicht bekannt, daher kann das Ger\u00e4t nicht mit dem Konfigurationsablauf eingerichtet werden.",
             "wrong_token": "Pr\u00fcfsummenfehler, falsches Token"
         },
@@ -35,11 +37,18 @@
                     "host": "IP-Adresse",
                     "token": "API-Token"
                 },
-                "description": "Du ben\u00f6tigst das 32 Zeichen lange API-Token, siehe {retrieving_token_url} f\u00fcr Anweisungen. Bitte beachte, dass sich dieses API-Token von dem Schl\u00fcssel unterscheidet, der von der Xiaomi Aqara Integration verwendet wird."
+                "description": "Du ben\u00f6tigst das 32 Zeichen lange API-Token, siehe {retrieving_token_url} f\u00fcr Anweisungen. Bitte beachte, dass sich dieses API-Token von dem Schl\u00fcssel unterscheidet, der von der Xiaomi-Aqara-Integration verwendet wird."
             },
             "reauth_confirm": {
                 "description": "Die Xiaomi Home-Integration muss dein Konto neu authentifizieren, um die Token zu aktualisieren oder fehlende Anmeldedaten hinzuzuf\u00fcgen.",
                 "title": "Authentifizierung f\u00fcr {name} abgelaufen"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "IP-Adresse",
+                    "token": "API-Token"
+                },
+                "description": "Du ben\u00f6tigst das 32 Zeichen lange API-Token, siehe {retrieving_token_url} f\u00fcr Anweisungen. Bitte beachte, dass sich dieses API-Token von dem Schl\u00fcssel unterscheidet, der von der Xiaomi-Aqara-Integration verwendet wird."
             },
             "select": {
                 "data": {
@@ -314,6 +323,14 @@
             }
         }
     },
+    "exceptions": {
+        "invalid_fan_speed": {
+            "message": "Die L\u00fcfterdrehzahl {fan_speed} wird nicht erkannt. G\u00fcltige Drehzahlen sind: {fan_speeds}."
+        },
+        "unsupported_model": {
+            "message": "Nicht unterst\u00fctztes Xiaomi-Miio-Ger\u00e4temodell: {model}"
+        }
+    },
     "options": {
         "error": {
             "cloud_credentials_incomplete": "Anmeldedaten unvollst\u00e4ndig, bitte Benutzernamen, Passwort und Serverregion eingeben"
@@ -329,21 +346,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "Setzt die Filter-Restlebensdauer und -Nutzung zur\u00fcck.",
-            "fields": {
-                "entity_id": {
-                    "description": "Name der Xiaomi Home-Entit\u00e4t.",
-                    "name": "Entit\u00e4ts-ID"
-                }
-            },
             "name": "Ventilator \u2013 Filter zur\u00fccksetzen"
         },
         "fan_set_extra_features": {
             "description": "Manipuliert ein Speicherregister, das zus\u00e4tzliche Funktionen annonciert. Die Mi Home App wertet den Wert aus. Bei Wert 1 wird in der App eine Funktion namens \u201eTurbomodus\u201c freigeschaltet.",
             "fields": {
-                "entity_id": {
-                    "description": "Name der Xiaomi Home-Entit\u00e4t.",
-                    "name": "Entit\u00e4ts-ID"
-                },
                 "features": {
                     "description": "Ganzzahl, bekannte Werte sind 0 (Standard) und 1 (Turbomodus).",
                     "name": "Funktionen"
@@ -353,71 +360,31 @@
         },
         "light_eyecare_mode_off": {
             "description": "Schaltet den Augenschonmodus einer Leuchte aus (nur EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Name der Entit\u00e4t, auf der der Befehl ausgef\u00fchrt werden soll.",
-                    "name": "Entit\u00e4ts-ID"
-                }
-            },
             "name": "Leuchte \u2013 Augenschonmodus aus"
         },
         "light_eyecare_mode_on": {
             "description": "Schaltet den Augenschonmodus einer Leuchte ein (nur EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Name der Entit\u00e4t, auf der der Befehl ausgef\u00fchrt werden soll.",
-                    "name": "Entit\u00e4ts-ID"
-                }
-            },
             "name": "Leuchte \u2013 Augenschonmodus ein"
         },
         "light_night_light_mode_off": {
             "description": "Schaltet den Nachtlicht-Modus einer Leuchte aus (nur EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Name der Entit\u00e4t, auf der der Befehl ausgef\u00fchrt werden soll.",
-                    "name": "Entit\u00e4ts-ID"
-                }
-            },
             "name": "Leuchte \u2013 Nachtlicht-Modus aus"
         },
         "light_night_light_mode_on": {
             "description": "Schaltet den Nachtlicht-Modus einer Leuchte ein (NUR EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Name der Entit\u00e4t, auf der der Befehl ausgef\u00fchrt werden soll.",
-                    "name": "Entit\u00e4ts-ID"
-                }
-            },
             "name": "Leuchte \u2013 Nachtlicht-Modus ein"
         },
         "light_reminder_off": {
             "description": "Deaktiviert die Erinnerung/Benachrichtigung bei Augenerm\u00fcdung (NUR EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Name der Entit\u00e4t, auf der der Befehl ausgef\u00fchrt werden soll.",
-                    "name": "Entit\u00e4ts-ID"
-                }
-            },
             "name": "Leuchte \u2013 Erinnerung aus"
         },
         "light_reminder_on": {
             "description": "Aktiviert die Erinnerung/Benachrichtigung bei Augenerm\u00fcdung (NUR EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Name der Entit\u00e4t, auf der der Befehl ausgef\u00fchrt werden soll.",
-                    "name": "Entit\u00e4ts-ID"
-                }
-            },
             "name": "Leuchte \u2013 Erinnerung an"
         },
         "light_set_delayed_turn_off": {
             "description": "Stellt das verz\u00f6gerte Ausschalten einer Leuchte ein.",
             "fields": {
-                "entity_id": {
-                    "description": "Name der Leuchten-Entit\u00e4t.",
-                    "name": "Entit\u00e4ts-ID"
-                },
                 "time_period": {
                     "description": "Zeitspanne f\u00fcr das verz\u00f6gerte Ausschalten.",
                     "name": "Zeitspanne"
@@ -428,10 +395,6 @@
         "light_set_scene": {
             "description": "Legt eine feste Szene fest.",
             "fields": {
-                "entity_id": {
-                    "description": "Name der Leuchten-Entit\u00e4t.",
-                    "name": "Entit\u00e4ts-ID"
-                },
                 "scene": {
                     "description": "Nummer der festen Szene.",
                     "name": "Szene"
@@ -464,10 +427,6 @@
         "switch_set_power_mode": {
             "description": "Legt den Leistungsmodus fest.",
             "fields": {
-                "entity_id": {
-                    "description": "Name der Xiaomi Home-Entit\u00e4t.",
-                    "name": "Entit\u00e4ts-ID"
-                },
                 "mode": {
                     "description": "Leistungsmodus.",
                     "name": "Modus"
@@ -478,35 +437,19 @@
         "switch_set_power_price": {
             "description": "Legt den Strompreis fest.",
             "fields": {
-                "entity_id": {
-                    "description": "Name der Xiaomi Home-Entit\u00e4t.",
-                    "name": "Entit\u00e4ts-ID"
-                },
-                "mode": {
+                "price": {
                     "description": "Strompreis.",
-                    "name": "Modus"
+                    "name": "Preis"
                 }
             },
             "name": "Schalter \u2013 Strompreis setzen"
         },
         "switch_set_wifi_led_off": {
             "description": "Schaltet die WLAN-LED eines Schalters aus.",
-            "fields": {
-                "entity_id": {
-                    "description": "Name der Xiaomi Home-Entit\u00e4t.",
-                    "name": "Entit\u00e4ts-ID"
-                }
-            },
             "name": "Schalter \u2013 WLAN-LED aus"
         },
         "switch_set_wifi_led_on": {
             "description": "Schaltet die WLAN-LED eines Schalters ein.",
-            "fields": {
-                "entity_id": {
-                    "description": "Name der Xiaomi Home-Entit\u00e4t.",
-                    "name": "Entit\u00e4ts-ID"
-                }
-            },
             "name": "Schalter \u2013 WLAN-LED ein"
         },
         "vacuum_clean_segment": {

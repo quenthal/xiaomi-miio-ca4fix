@@ -329,21 +329,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "\u91cd\u7f6e\u6ee4\u7f51\u5bff\u547d\u548c\u7528\u91cf\u3002",
-            "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home \u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                }
-            },
             "name": "\u91cd\u7f6e\u98ce\u6247\u6ee4\u7f51"
         },
         "fan_set_extra_features": {
             "description": "\u64cd\u4f5c\u4e00\u4e2a\u5b58\u50a8\u5bc4\u5b58\u5668\u6765\u5ba3\u4f20\u989d\u5916\u7684\u529f\u80fd\u3002\u7c73\u5bb6APP\u8bc4\u4f30\u4ef7\u503c\u3002\u5e94\u7528\u7a0b\u5e8f\u4e2d\u7684\u201c\u6da1\u8f6e\u6a21\u5f0f\u201d\u529f\u80fd\u5728\u503c\u4e3a 1 \u65f6\u89e3\u9501\u3002",
             "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home \u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                },
                 "features": {
                     "description": "\u6574\u6570\uff0c\u5df2\u77e5\u503c\u4e3a 0\uff08\u9ed8\u8ba4\uff09\u548c 1\uff08turbo \u6a21\u5f0f\uff09\u3002",
                     "name": "\u7279\u5f81"
@@ -353,71 +343,31 @@
         },
         "light_eyecare_mode_off": {
             "description": "\u5173\u95ed\u706f\u7684\u62a4\u773c\u6a21\u5f0f\uff08\u4ec5\u9650EYECARE SMART LAMP 2\uff09\u3002",
-            "fields": {
-                "entity_id": {
-                    "description": "\u8981\u6267\u884c\u64cd\u4f5c\u7684\u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                }
-            },
             "name": "\u8f7b\u5ea6\u62a4\u773c\u6a21\u5f0f\u5173\u95ed"
         },
         "light_eyecare_mode_on": {
             "description": "Turns on the eyecare mode of a light (EYECARE SMART LAMP 2 ONLY).",
-            "fields": {
-                "entity_id": {
-                    "description": "\u8981\u6267\u884c\u64cd\u4f5c\u7684\u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                }
-            },
             "name": "\u706f\u5149\u62a4\u773c\u6a21\u5f0f\u5f00\u542f"
         },
         "light_night_light_mode_off": {
             "description": "\u5173\u95ed\u706f\u7684\u591c\u706f\u6a21\u5f0f\uff08\u4ec5\u9650EYECARE SMART LAMP 2\uff09\u3002",
-            "fields": {
-                "entity_id": {
-                    "description": "\u8981\u6267\u884c\u64cd\u4f5c\u7684\u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                }
-            },
             "name": "\u591c\u706f\u6a21\u5f0f\u5173\u95ed"
         },
         "light_night_light_mode_on": {
             "description": "\u6253\u5f00\u706f\u7684\u591c\u706f\u6a21\u5f0f\uff08\u4ec5\u9650EYECARE SMART LAMP 2\uff09\u3002",
-            "fields": {
-                "entity_id": {
-                    "description": "\u8981\u6267\u884c\u64cd\u4f5c\u7684\u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                }
-            },
             "name": "\u591c\u706f\u6a21\u5f0f\u5f00\u542f"
         },
         "light_reminder_off": {
             "description": "\u7981\u7528\u773c\u775b\u75b2\u52b3\u63d0\u9192/\u901a\u77e5\uff08\u4ec5\u9650 EYECARE SMART LAMP 2\uff09\u3002",
-            "fields": {
-                "entity_id": {
-                    "description": "\u8981\u6267\u884c\u64cd\u4f5c\u7684\u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                }
-            },
             "name": "\u706f\u5149\u63d0\u9192\u5173\u95ed"
         },
         "light_reminder_on": {
             "description": "\u542f\u7528\u773c\u775b\u75b2\u52b3\u63d0\u9192/\u901a\u77e5\uff08\u4ec5\u9650 EYECARE SMART LAMP 2\uff09\u3002",
-            "fields": {
-                "entity_id": {
-                    "description": "\u8981\u6267\u884c\u64cd\u4f5c\u7684\u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                }
-            },
             "name": "\u706f\u5149\u63d0\u9192\u5f00\u542f"
         },
         "light_set_delayed_turn_off": {
             "description": "\u8bbe\u7f6e\u5ef6\u65f6\u5173\u706f\u3002",
             "fields": {
-                "entity_id": {
-                    "description": "\u706f\u5149\u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                },
                 "time_period": {
                     "description": "\u5ef6\u8fdf\u5173\u95ed\u7684\u65f6\u95f4\u6bb5\u3002",
                     "name": "\u65f6\u95f4\u6bb5"
@@ -428,10 +378,6 @@
         "light_set_scene": {
             "description": "\u8bbe\u7f6e\u4e00\u4e2a\u56fa\u5b9a\u573a\u666f\u3002",
             "fields": {
-                "entity_id": {
-                    "description": "\u706f\u5149\u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                },
                 "scene": {
                     "description": "\u56fa\u5b9a\u573a\u666f\u7684\u7f16\u53f7\u3002",
                     "name": "\u573a\u666f"
@@ -464,10 +410,6 @@
         "switch_set_power_mode": {
             "description": "\u8bbe\u7f6e\u7535\u6e90\u6a21\u5f0f\u3002",
             "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home \u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                },
                 "mode": {
                     "description": "\u7535\u6e90\u6a21\u5f0f\u3002",
                     "name": "\u6a21\u5f0f"
@@ -477,36 +419,14 @@
         },
         "switch_set_power_price": {
             "description": "\u8bbe\u7f6e\u7535\u4ef7\u3002",
-            "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home \u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                },
-                "mode": {
-                    "description": "\u7535\u4ef7\u3002",
-                    "name": "\u6a21\u5f0f"
-                }
-            },
             "name": "\u5f00\u5173 \u8bbe\u7f6e\u7535\u4ef7"
         },
         "switch_set_wifi_led_off": {
             "description": "\u5173\u95ed\u5f00\u5173\u7684\u65e0\u7ebf\u7f51\u7edc\u6307\u793a\u706f\u3002",
-            "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home \u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                }
-            },
             "name": "\u5f00\u5173 \u5173\u95ed Wi-Fi LED"
         },
         "switch_set_wifi_led_on": {
             "description": "\u6253\u5f00\u5f00\u5173\u7684\u65e0\u7ebf\u7f51\u7edc\u6307\u793a\u706f\u3002",
-            "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home \u5b9e\u4f53\u7684\u540d\u79f0\u3002",
-                    "name": "\u5b9e\u4f53\u6807\u8bc6\u7b26"
-                }
-            },
             "name": "\u5f00\u5173 \u6253\u5f00 Wi-Fi LED"
         },
         "vacuum_clean_segment": {

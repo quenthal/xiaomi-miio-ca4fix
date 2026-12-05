@@ -329,21 +329,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "L\u00e4htestab filtri eluea ja kasutuse.",
-            "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home olemi nimi.",
-                    "name": "Olemi ID"
-                }
-            },
             "name": "Ventilaatori filtri l\u00e4htestamie"
         },
         "fan_set_extra_features": {
             "description": "Manipuleerib salvestusregistrit, mis reklaamib lisafunktsioone. Rakendus Mi Home hindab v\u00e4\u00e4rtust. Funktsioon nimega \"turbore\u017eiim\" avatakse rakenduses v\u00e4\u00e4rtusel 1.",
             "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home olemi nimi.",
-                    "name": "Olemi ID"
-                },
                 "features": {
                     "description": "T\u00e4isarv, teadaolevad v\u00e4\u00e4rtused on 0 (vaikimisi) ja 1 (turbore\u017eiim).",
                     "name": "Funktsioonid"
@@ -353,71 +343,31 @@
         },
         "light_eyecare_mode_off": {
             "description": "L\u00fclitab valgusti silmahooldusre\u017eiimi v\u00e4lja (AINULT EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Olemi nimi, mille alusel tegutseda.",
-                    "name": "Olemi ID"
-                }
-            },
             "name": "Valgusti silmahooldusre\u017eiim v\u00e4lja l\u00fclitatud"
         },
         "light_eyecare_mode_on": {
             "description": "L\u00fclitab sisse valgusti silmahooldusre\u017eiimi (AINULT EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Olemi nimi, mille alusel tegutseda.",
-                    "name": "Olemi ID"
-                }
-            },
             "name": "Valgusti silmahooldusre\u017eiim sisse l\u00fclitatud"
         },
         "light_night_light_mode_off": {
             "description": "L\u00fclitab v\u00e4lja silmahooldusre\u017eiimi (ainult EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Olemi nimi, mille alusel tegutseda.",
-                    "name": "Olemi ID"
-                }
-            },
             "name": "\u00d6\u00f6valgustuse re\u017eiim on v\u00e4lja l\u00fclitatud"
         },
         "light_night_light_mode_on": {
             "description": "Lubab silmade v\u00e4simuse re\u017eiimi (AINULT EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Olemi nimi, mille alusel tegutseda.",
-                    "name": "Olemi ID"
-                }
-            },
             "name": "\u00d6ine valgustusre\u017eiim sisse"
         },
         "light_reminder_off": {
             "description": "Keelab silmade v\u00e4simuse meeldetuletuse/teavituse (AINULT EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Olemi nimi, mille alusel tegutseda.",
-                    "name": "Olemi ID"
-                }
-            },
             "name": "Valguse meeldetuletus v\u00e4lja l\u00fclitatud"
         },
         "light_reminder_on": {
             "description": "Lubab silmade v\u00e4simuse meeldetuletuse/teavituse (AINULT EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Olemi nimi, mille alusel tegutseda.",
-                    "name": "Olemi ID"
-                }
-            },
             "name": "Valguse meeldetuletus sisse l\u00fclitatud"
         },
         "light_set_delayed_turn_off": {
             "description": "Viivitusega v\u00e4ljal\u00fclitamise m\u00e4\u00e4ramine.",
             "fields": {
-                "entity_id": {
-                    "description": "Valgusolemi nimi.",
-                    "name": "Olemi ID"
-                },
                 "time_period": {
                     "description": "Viivitatud v\u00e4ljal\u00fclitamise ajavahemik.",
                     "name": "Ajavahemik"
@@ -428,10 +378,6 @@
         "light_set_scene": {
             "description": "M\u00e4\u00e4rab fikseeritud stseeni.",
             "fields": {
-                "entity_id": {
-                    "description": "Valgusolemi nimi.",
-                    "name": "Olemi ID"
-                },
                 "scene": {
                     "description": "Fikseeritud stseeni number.",
                     "name": "Stseen"
@@ -464,10 +410,6 @@
         "switch_set_power_mode": {
             "description": "M\u00e4\u00e4rab v\u00f5imsusre\u017eiimi.",
             "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home olemi nimi.",
-                    "name": "Olemi ID"
-                },
                 "mode": {
                     "description": "V\u00f5imsusre\u017eiim.",
                     "name": "Re\u017eiim"
@@ -477,36 +419,14 @@
         },
         "switch_set_power_price": {
             "description": "M\u00e4\u00e4rab elektrihinna.",
-            "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home olemi nimi.",
-                    "name": "Olemi ID"
-                },
-                "mode": {
-                    "description": "Elektri hind.",
-                    "name": "Re\u017eiim"
-                }
-            },
             "name": "L\u00fclita seadistatud elektrihind"
         },
         "switch_set_wifi_led_off": {
             "description": "L\u00fclitab l\u00fcliti Wi-Fi LED-i v\u00e4lja.",
-            "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home olemi nimi.",
-                    "name": "Olemi ID"
-                }
-            },
             "name": "L\u00fclita Wi-Fi LED v\u00e4lja"
         },
         "switch_set_wifi_led_on": {
             "description": "L\u00fclitab sisse l\u00fcliti Wi-Fi LED-i.",
-            "fields": {
-                "entity_id": {
-                    "description": "Xiaomi Home olemi nimi.",
-                    "name": "Olemi ID"
-                }
-            },
             "name": "L\u00fclita Wi-Fi LED sisse"
         },
         "vacuum_clean_segment": {

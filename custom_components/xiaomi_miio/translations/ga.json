@@ -4,6 +4,7 @@
             "already_configured": "T\u00e1 an gl\u00e9as cumraithe cheana f\u00e9in",
             "incomplete_info": "Faisn\u00e9is neamhioml\u00e1n chun an gl\u00e9as a shocr\u00fa, n\u00edor sol\u00e1thra\u00edodh \u00f3stach n\u00e1 comhartha.",
             "not_xiaomi_miio": "N\u00ed thaca\u00edonn comhth\u00e1th\u00fa Xiaomi Home leis an ngl\u00e9as (go f\u00f3ill).",
+            "unique_id_mismatch": "N\u00ed h\u00e9 an gl\u00e9as at\u00e1 ag an seoladh seo an gl\u00e9as a socra\u00edodh ar dt\u00fas.",
             "unknown": "Earr\u00e1id gan choinne"
         },
         "error": {
@@ -11,6 +12,7 @@
             "cloud_credentials_incomplete": "Dinti\u00fair neamhioml\u00e1na, l\u00edon isteach ainm \u00fas\u00e1ideora, pasfhocal agus r\u00e9igi\u00fan freastala\u00ed le do thoil.",
             "cloud_login_error": "N\u00edorbh fh\u00e9idir log\u00e1il isteach i Xiaomi Home, seice\u00e1il na dinti\u00fair.",
             "cloud_no_devices": "N\u00edor aims\u00edodh aon fheist\u00ed sa chuntas Xiaomi Home seo.",
+            "unknown": "Earr\u00e1id gan choinne",
             "unknown_device": "N\u00edl samhail an ghl\u00e9is ar eolas, n\u00ed f\u00e9idir an gl\u00e9as a shocr\u00fa ag baint \u00fas\u00e1ide as an sreabhadh cumra\u00edochta.",
             "wrong_token": "Earr\u00e1id suime seice\u00e1la, comhartha m\u00edcheart"
         },
@@ -40,6 +42,13 @@
             "reauth_confirm": {
                 "description": "Caithfidh comhth\u00e1th\u00fa Xiaomi Home do chuntas a athfh\u00edordheimhni\u00fa chun na comhartha\u00ed a nuashonr\u00fa n\u00f3 dinti\u00fair at\u00e1 ar iarraidh a chur leis.",
                 "title": "T\u00e1 an f\u00edordheimhni\u00fa imithe in \u00e9ag do {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "Seoladh IP",
+                    "token": "Comhartha API"
+                },
+                "description": "Beidh an comhartha API 32 charachtar ag teast\u00e1il uait, f\u00e9ach {retrieving_token_url} le haghaidh treoracha. Tabhair faoi deara go bhfuil an comhartha API seo difri\u00fail \u00f3n eochair a \u00fas\u00e1ideann comhth\u00e1th\u00fa Xiaomi Aqara."
             },
             "select": {
                 "data": {
@@ -311,6 +320,14 @@
             }
         }
     },
+    "exceptions": {
+        "invalid_fan_speed": {
+            "message": "N\u00ed aithn\u00edtear luas an feam {fan_speed}. Is iad seo na luasanna bail\u00ed: {fan_speeds}."
+        },
+        "unsupported_model": {
+            "message": "M\u00fanla feiste Xiaomi Miio nach dtaca\u00edtear leis: {model}"
+        }
+    },
     "options": {
         "error": {
             "cloud_credentials_incomplete": "Dinti\u00fair neamhioml\u00e1na, l\u00edon isteach ainm \u00fas\u00e1ideora, pasfhocal agus r\u00e9igi\u00fan freastala\u00ed le do thoil."
@@ -326,21 +343,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "Athshocra\u00edonn s\u00e9 saolr\u00e9 agus \u00fas\u00e1id an scagaire.",
-            "fields": {
-                "entity_id": {
-                    "description": "Ainm eintitis Xiaomi Home.",
-                    "name": "Aitheantas Eintitis"
-                }
-            },
             "name": "Scagaire athshocraithe fean"
         },
         "fan_set_extra_features": {
             "description": "D\u00e9anann s\u00e9 cl\u00e1r st\u00f3r\u00e1la a ionramh\u00e1il a fh\u00f3gra\u00edonn gn\u00e9ithe breise. D\u00e9anann an aip Mi Home an luach a mheas. D\u00edghlas\u00e1iltear gn\u00e9 ar a dtugtar \"m\u00f3d turbo\" san aip ar luach 1.",
             "fields": {
-                "entity_id": {
-                    "description": "Ainm eintitis Xiaomi Home.",
-                    "name": "Aitheantas Eintitis"
-                },
                 "features": {
                     "description": "Sl\u00e1nuimhir, is iad na luachanna aitheanta n\u00e1 0 (r\u00e9amhshocr\u00fa) agus 1 (m\u00f3d turba).",
                     "name": "Gn\u00e9ithe"
@@ -350,71 +357,31 @@
         },
         "light_eyecare_mode_off": {
             "description": "M\u00fachann s\u00e9 m\u00f3d c\u00faram s\u00fal solais (LYCARE SMART LAMP 2 AMH\u00c1IN).",
-            "fields": {
-                "entity_id": {
-                    "description": "Ainm an eintitis ar a mbeidh gn\u00edomh\u00fa le d\u00e9anamh.",
-                    "name": "Aitheantas Eintitis"
-                }
-            },
             "name": "M\u00f3d c\u00faram s\u00fal \u00e9adrom m\u00fachta"
         },
         "light_eyecare_mode_on": {
             "description": "Casann s\u00e9 m\u00f3d c\u00faram s\u00fal solais air (EYECARE SMART LAMP 2 AMH\u00c1IN).",
-            "fields": {
-                "entity_id": {
-                    "description": "Ainm an eintitis ar a mbeidh gn\u00edomh\u00fa le d\u00e9anamh.",
-                    "name": "Aitheantas Eintitis"
-                }
-            },
             "name": "M\u00f3d c\u00faram s\u00fal \u00e9adrom ar si\u00fal"
         },
         "light_night_light_mode_off": {
             "description": "M\u00fachann s\u00e9 m\u00f3d solais o\u00edche solais (EYECARE SMART LAMP 2 AMH\u00c1IN).",
-            "fields": {
-                "entity_id": {
-                    "description": "Ainm an eintitis ar a mbeidh gn\u00edomh\u00fa le d\u00e9anamh.",
-                    "name": "Aitheantas Eintitis"
-                }
-            },
             "name": "M\u00f3d solais o\u00edche m\u00fachta"
         },
         "light_night_light_mode_on": {
             "description": "Casann s\u00e9 modh solais o\u00edche solais air (EYECARE SMART LAMP 2 AMH\u00c1IN).",
-            "fields": {
-                "entity_id": {
-                    "description": "Ainm an eintitis ar a mbeidh gn\u00edomh\u00fa le d\u00e9anamh.",
-                    "name": "Aitheantas Eintitis"
-                }
-            },
             "name": "M\u00f3d solais o\u00edche ar si\u00fal"
         },
         "light_reminder_off": {
             "description": "D\u00edchumasa\u00edonn s\u00e9 an meabhr\u00fach\u00e1n/f\u00f3gra tuirse s\u00fal (EYECARE SMART LAMP 2 AMH\u00c1IN).",
-            "fields": {
-                "entity_id": {
-                    "description": "Ainm an eintitis ar a mbeidh gn\u00edomh\u00fa le d\u00e9anamh.",
-                    "name": "Aitheantas Eintitis"
-                }
-            },
             "name": "Meabhr\u00fach\u00e1n solais m\u00fachta"
         },
         "light_reminder_on": {
             "description": "Cumasa\u00edonn s\u00e9 an meabhr\u00fach\u00e1n/f\u00f3gra tuirse s\u00fal (EYECARE SMART LAMP 2 AMH\u00c1IN).",
-            "fields": {
-                "entity_id": {
-                    "description": "Ainm an eintitis ar a mbeidh gn\u00edomh\u00fa le d\u00e9anamh.",
-                    "name": "Aitheantas Eintitis"
-                }
-            },
             "name": "Meabhr\u00fach\u00e1n solais ar si\u00fal"
         },
         "light_set_delayed_turn_off": {
             "description": "Socra\u00edonn s\u00e9 moill ar mh\u00fachadh solais.",
             "fields": {
-                "entity_id": {
-                    "description": "Ainm an eintitis solais.",
-                    "name": "Aitheantas Eintitis"
-                },
                 "time_period": {
                     "description": "Tr\u00e9imhse ama don mh\u00fachadh moillithe.",
                     "name": "Tr\u00e9imhse ama"
@@ -425,10 +392,6 @@
         "light_set_scene": {
             "description": "Socra\u00edonn s\u00e9 radharc socraithe.",
             "fields": {
-                "entity_id": {
-                    "description": "Ainm an eintitis solais.",
-                    "name": "Aitheantas Eintitis"
-                },
                 "scene": {
                     "description": "Uimhir an radhairc sheasta.",
                     "name": "Radharc"
@@ -461,10 +424,6 @@
         "switch_set_power_mode": {
             "description": "Socra\u00edonn s\u00e9 an modh cumhachta.",
             "fields": {
-                "entity_id": {
-                    "description": "Ainm eintitis Xiaomi Home.",
-                    "name": "Aitheantas Eintitis"
-                },
                 "mode": {
                     "description": "M\u00f3d cumhachta.",
                     "name": "M\u00f3d"
@@ -475,35 +434,19 @@
         "switch_set_power_price": {
             "description": "Socra\u00edonn s\u00e9 praghas na cumhachta.",
             "fields": {
-                "entity_id": {
-                    "description": "Ainm eintitis Xiaomi Home.",
-                    "name": "Aitheantas Eintitis"
-                },
-                "mode": {
-                    "description": "Praghas cumhachta.",
-                    "name": "M\u00f3d"
+                "price": {
+                    "description": "Praghas an chumhachta.",
+                    "name": "Praghas"
                 }
             },
             "name": "Praghas cumhachta socraithe lasc"
         },
         "switch_set_wifi_led_off": {
             "description": "M\u00fachann s\u00e9 soilse LED Wi-Fi lasc.",
-            "fields": {
-                "entity_id": {
-                    "description": "Ainm eintitis Xiaomi Home.",
-                    "name": "Aitheantas Eintitis"
-                }
-            },
             "name": "M\u00fach LED Wi-Fi"
         },
         "switch_set_wifi_led_on": {
             "description": "Casann s\u00e9 solas Wi-Fi lasc air.",
-            "fields": {
-                "entity_id": {
-                    "description": "Ainm eintitis Xiaomi Home.",
-                    "name": "Aitheantas Eintitis"
-                }
-            },
             "name": "Socraigh LED Wi-Fi ar lasc"
         },
         "vacuum_clean_segment": {

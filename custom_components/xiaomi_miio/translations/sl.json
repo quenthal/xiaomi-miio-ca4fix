@@ -51,13 +51,6 @@
                     "name": "Na\u010din"
                 }
             }
-        },
-        "switch_set_power_price": {
-            "fields": {
-                "mode": {
-                    "name": "Na\u010din"
-                }
-            }
         }
     }
 }

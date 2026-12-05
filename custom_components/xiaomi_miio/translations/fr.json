@@ -329,21 +329,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "R\u00e9initialise la dur\u00e9e de vie et l'utilisation du filtre.",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 Xiaomi Home.",
-                    "name": "ID de l'entit\u00e9"
-                }
-            },
             "name": "R\u00e9initialiser le filtre du ventilateur"
         },
         "fan_set_extra_features": {
             "description": "Manipule un registre de stockage qui annonce des fonctionnalit\u00e9s suppl\u00e9mentaires. L'application Mi Home \u00e9value la valeur. Une fonctionnalit\u00e9 appel\u00e9e \u00ab turbo mode \u00bb est d\u00e9verrouill\u00e9e dans l'application avec la valeur 1.",
             "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 Xiaomi Home.",
-                    "name": "ID de l'entit\u00e9"
-                },
                 "features": {
                     "description": "Entier\u00a0; les valeurs connues sont 0 (par d\u00e9faut) et 1 (mode turbo).",
                     "name": "Fonctionnalit\u00e9s"
@@ -353,71 +343,31 @@
         },
         "light_eyecare_mode_off": {
             "description": "D\u00e9sactive le mode protection des yeux d'une lumi\u00e8re (EYECARE SMART LAMP 2 UNIQUEMENT).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 sur laquelle agir.",
-                    "name": "ID de l'entit\u00e9"
-                }
-            },
             "name": "D\u00e9sactiver le mode protection des yeux de la lumi\u00e8re"
         },
         "light_eyecare_mode_on": {
             "description": "Active le mode protection des yeux d'une lumi\u00e8re (EYECARE SMART LAMP 2 UNIQUEMENT).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 sur laquelle agir.",
-                    "name": "ID de l'entit\u00e9"
-                }
-            },
             "name": "Activer le mode protection des yeux de la lumi\u00e8re"
         },
         "light_night_light_mode_off": {
             "description": "D\u00e9sactive le mode veilleuse d'une lumi\u00e8re (EYECARE SMART LAMP 2 UNIQUEMENT).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 sur laquelle agir.",
-                    "name": "ID de l'entit\u00e9"
-                }
-            },
             "name": "D\u00e9sactiver le mode veilleuse de la lumi\u00e8re"
         },
         "light_night_light_mode_on": {
             "description": "Active le mode veilleuse d'une lumi\u00e8re (EYECARE SMART LAMP 2 UNIQUEMENT).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 sur laquelle agir.",
-                    "name": "ID de l'entit\u00e9"
-                }
-            },
             "name": "Activer le mode veilleuse de la lumi\u00e8re"
         },
         "light_reminder_off": {
             "description": "D\u00e9sactive le rappel/la notification de fatigue oculaire (EYECARE SMART LAMP 2 UNIQUEMENT).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 sur laquelle agir.",
-                    "name": "ID de l'entit\u00e9"
-                }
-            },
             "name": "D\u00e9sactiver le rappel de la lumi\u00e8re"
         },
         "light_reminder_on": {
             "description": "Active le rappel/la notification de la fatigue oculaire (EYECARE SMART LAMP 2 UNIQUEMENT).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 sur laquelle agir.",
-                    "name": "ID de l'entit\u00e9"
-                }
-            },
             "name": "Activer le rappel de la lumi\u00e8re"
         },
         "light_set_delayed_turn_off": {
             "description": "D\u00e9finit l'extinction diff\u00e9r\u00e9e d'une lumi\u00e8re.",
             "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 de lumi\u00e8re.",
-                    "name": "ID de l'entit\u00e9"
-                },
                 "time_period": {
                     "description": "P\u00e9riode de temps pour l'extinction diff\u00e9r\u00e9e.",
                     "name": "P\u00e9riode de temps"
@@ -428,10 +378,6 @@
         "light_set_scene": {
             "description": "D\u00e9finit une sc\u00e8ne fixe.",
             "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 de lumi\u00e8re.",
-                    "name": "ID de l'entit\u00e9"
-                },
                 "scene": {
                     "description": "Num\u00e9ro de la sc\u00e8ne fixe.",
                     "name": "Sc\u00e8ne"
@@ -464,10 +410,6 @@
         "switch_set_power_mode": {
             "description": "D\u00e9finit le mode d'alimentation.",
             "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 Xiaomi Home.",
-                    "name": "ID de l'entit\u00e9"
-                },
                 "mode": {
                     "description": "Mode d'alimentation.",
                     "name": "Mode"
@@ -477,36 +419,14 @@
         },
         "switch_set_power_price": {
             "description": "D\u00e9finit le prix de l'\u00e9lectricit\u00e9.",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 Xiaomi Home.",
-                    "name": "ID de l'entit\u00e9"
-                },
-                "mode": {
-                    "description": "Prix de l'\u00e9lectricit\u00e9.",
-                    "name": "Mode"
-                }
-            },
             "name": "D\u00e9finir le prix de l'\u00e9lectricit\u00e9 de l'interrupteur"
         },
         "switch_set_wifi_led_off": {
             "description": "\u00c9teint la LED Wi-Fi d'un interrupteur.",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 Xiaomi Home.",
-                    "name": "ID de l'entit\u00e9"
-                }
-            },
             "name": "\u00c9teindre la LED Wi-Fi"
         },
         "switch_set_wifi_led_on": {
             "description": "Allume la LED Wi-Fi d'un interrupteur.",
-            "fields": {
-                "entity_id": {
-                    "description": "Nom de l'entit\u00e9 Xiaomi Home.",
-                    "name": "ID de l'entit\u00e9"
-                }
-            },
             "name": "Allumer la LED Wi-Fi"
         },
         "vacuum_clean_segment": {

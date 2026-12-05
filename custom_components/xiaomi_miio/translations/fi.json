@@ -71,19 +71,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "Nollaa suodattimen k\u00e4ytt\u00f6i\u00e4n ja k\u00e4yt\u00f6n.",
-            "fields": {
-                "entity_id": {
-                    "name": "Kohteen tunnus"
-                }
-            },
             "name": "Tuulettimen nollaussuodatin"
         },
         "fan_set_extra_features": {
             "description": "Manipuloi varastorekisteri\u00e4, joka mainostaa lis\u00e4ominaisuuksia. Mi Home -sovellus arvioi arvon. Sovelluksessa avataan ominaisuus nimelt\u00e4 \"turbotila\" arvolla 1.",
             "fields": {
-                "entity_id": {
-                    "name": "Kohteen tunnus"
-                },
                 "features": {
                     "description": "Kokonaisluku, tunnetut arvot ovat 0 (oletusarvo) ja 1 (turbotila).",
                     "name": "Ominaisuudet"
@@ -92,65 +84,21 @@
             "name": "Tuulettimen lis\u00e4ominaisuudet"
         },
         "light_eyecare_mode_off": {
-            "fields": {
-                "entity_id": {
-                    "description": "Toiminnan kohteena olevan entiteetin nimi.",
-                    "name": "Kohteen tunnus"
-                }
-            },
             "name": "Kevyt silm\u00e4nhoitotila pois p\u00e4\u00e4lt\u00e4"
         },
         "light_eyecare_mode_on": {
-            "fields": {
-                "entity_id": {
-                    "description": "Toiminnan kohteena olevan entiteetin nimi.",
-                    "name": "Kohteen tunnus"
-                }
-            },
             "name": "Kevyt silm\u00e4nhoitotila p\u00e4\u00e4ll\u00e4"
-        },
-        "light_night_light_mode_off": {
-            "fields": {
-                "entity_id": {
-                    "description": "Toiminnan kohteena olevan entiteetin nimi.",
-                    "name": "Kohteen tunnus"
-                }
-            }
-        },
-        "light_night_light_mode_on": {
-            "fields": {
-                "entity_id": {
-                    "description": "Toiminnan kohteena olevan entiteetin nimi.",
-                    "name": "Kohteen tunnus"
-                }
-            }
         },
         "light_reminder_off": {
             "description": "Poistaa silmien v\u00e4symysmuistutuksen/ilmoituksen k\u00e4yt\u00f6st\u00e4 (VAIN EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Toiminnan kohteena olevan entiteetin nimi.",
-                    "name": "Kohteen tunnus"
-                }
-            },
             "name": "Valomuistutus pois p\u00e4\u00e4lt\u00e4"
         },
         "light_reminder_on": {
             "description": "Ottaa k\u00e4ytt\u00f6\u00f6n silmien v\u00e4symysmuistutuksen/ilmoituksen (VAIN EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Toiminnan kohteena olevan entiteetin nimi.",
-                    "name": "Kohteen tunnus"
-                }
-            },
             "name": "Muistutusvalo p\u00e4\u00e4ll\u00e4"
         },
         "light_set_delayed_turn_off": {
             "fields": {
-                "entity_id": {
-                    "description": "Valoentiteetin nimi.",
-                    "name": "Kohteen tunnus"
-                },
                 "time_period": {
                     "name": "Ajanjakso"
                 }
@@ -160,10 +108,6 @@
         "light_set_scene": {
             "description": "Asettaa kiinte\u00e4n tilanteen.",
             "fields": {
-                "entity_id": {
-                    "description": "Valoentiteetin nimi.",
-                    "name": "Kohteen tunnus"
-                },
                 "scene": {
                     "description": "Kiinte\u00e4n tilanteen numero.",
                     "name": "Tilanne"
@@ -192,9 +136,6 @@
         "switch_set_power_mode": {
             "description": "Asettaa tehotilan.",
             "fields": {
-                "entity_id": {
-                    "name": "Kohteen tunnus"
-                },
                 "mode": {
                     "description": "Tehotila.",
                     "name": "Tila"
@@ -204,31 +145,12 @@
         },
         "switch_set_power_price": {
             "description": "Asettaa s\u00e4hk\u00f6n hinnan.",
-            "fields": {
-                "entity_id": {
-                    "name": "Kohteen tunnus"
-                },
-                "mode": {
-                    "description": "S\u00e4hk\u00f6n hinta.",
-                    "name": "Tila"
-                }
-            },
             "name": "Kytkin aseta s\u00e4hk\u00f6n hinta"
         },
         "switch_set_wifi_led_off": {
-            "fields": {
-                "entity_id": {
-                    "name": "Kohteen tunnus"
-                }
-            },
             "name": "Kytke Wi-Fi-LED pois p\u00e4\u00e4lt\u00e4"
         },
         "switch_set_wifi_led_on": {
-            "fields": {
-                "entity_id": {
-                    "name": "Kohteen tunnus"
-                }
-            },
             "name": "Kytke Wi-Fi-LED p\u00e4\u00e4llem"
         },
         "vacuum_clean_segment": {

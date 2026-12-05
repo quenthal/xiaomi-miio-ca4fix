@@ -104,21 +104,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "Reimposta la durata e l'utilizzo del filtro.",
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 Xiaomi Home.",
-                    "name": "ID entit\u00e0"
-                }
-            },
             "name": "Ripristina filtro della ventola"
         },
         "fan_set_extra_features": {
             "description": "Manipola un registro di memoria che pubblicizza funzioni extra. L'app Mi Home valuta il valore. Una funzione chiamata \"modalit\u00e0 turbo\" viene sbloccata nell'app sul valore 1.",
             "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 Xiaomi Home.",
-                    "name": "ID entit\u00e0"
-                },
                 "features": {
                     "description": "I valori interi noti sono 0 (predefinito) e 1 (modalit\u00e0 turbo).",
                     "name": "Funzionalit\u00e0"
@@ -127,65 +117,21 @@
             "name": "Imposta funzionalit\u00e0 extra della ventola"
         },
         "light_eyecare_mode_off": {
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 su cui agire.",
-                    "name": "ID entit\u00e0"
-                }
-            },
             "name": "Modalit\u00e0 Light Eyecare disattiva"
         },
         "light_eyecare_mode_on": {
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 su cui agire.",
-                    "name": "ID entit\u00e0"
-                }
-            },
             "name": "Modalit\u00e0 Light Eyecare attiva"
-        },
-        "light_night_light_mode_off": {
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 su cui agire.",
-                    "name": "ID entit\u00e0"
-                }
-            }
-        },
-        "light_night_light_mode_on": {
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 su cui agire.",
-                    "name": "ID entit\u00e0"
-                }
-            }
         },
         "light_reminder_off": {
             "description": "Disattiva il promemoria/notifica dell'affaticamento degli occhi (SOLO EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 su cui agire.",
-                    "name": "ID entit\u00e0"
-                }
-            },
             "name": "Promemoria luminoso disattivato"
         },
         "light_reminder_on": {
             "description": "Abilita il promemoria/notifica dell'affaticamento degli occhi (SOLO EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 su cui agire.",
-                    "name": "ID entit\u00e0"
-                }
-            },
             "name": "Promemoria luminoso attivo"
         },
         "light_set_delayed_turn_off": {
             "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 luminosa.",
-                    "name": "ID entit\u00e0"
-                },
                 "time_period": {
                     "name": "Periodo di tempo"
                 }
@@ -195,10 +141,6 @@
         "light_set_scene": {
             "description": "Imposta una scena fissa.",
             "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 luminosa.",
-                    "name": "ID entit\u00e0"
-                },
                 "scene": {
                     "description": "Numero della scena stabilita.",
                     "name": "Scena"
@@ -227,10 +169,6 @@
         "switch_set_power_mode": {
             "description": "Imposta la modalit\u00e0 di alimentazione.",
             "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 Xiaomi Home.",
-                    "name": "ID entit\u00e0"
-                },
                 "mode": {
                     "description": "Modalit\u00e0 potenza.",
                     "name": "Modalit\u00e0"
@@ -240,34 +178,12 @@
         },
         "switch_set_power_price": {
             "description": "Imposta il prezzo dell'energia.",
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 Xiaomi Home.",
-                    "name": "ID entit\u00e0"
-                },
-                "mode": {
-                    "description": "Prezzo dell'energia.",
-                    "name": "Modalit\u00e0"
-                }
-            },
             "name": "Interruttore imposta il prezzo della potenza"
         },
         "switch_set_wifi_led_off": {
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 Xiaomi Home.",
-                    "name": "ID entit\u00e0"
-                }
-            },
             "name": "Spegnere il LED Wi-Fi impostato"
         },
         "switch_set_wifi_led_on": {
-            "fields": {
-                "entity_id": {
-                    "description": "Nome dell'entit\u00e0 Xiaomi Home.",
-                    "name": "ID entit\u00e0"
-                }
-            },
             "name": "Accendi il LED Wi-Fi"
         },
         "vacuum_clean_segment": {

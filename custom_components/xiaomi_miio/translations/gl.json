@@ -1,0 +1,523 @@
+{
+    "config": {
+        "abort": {
+            "already_configured": "O dispositivo xa est\u00e1 configurado",
+            "incomplete_info": "Informaci\u00f3n incompleta para configurar o dispositivo: non se forneceu host nin token.",
+            "not_xiaomi_miio": "O dispositivo non \u00e9 compatible (a\u00ednda) coa integraci\u00f3n Xiaomi Home.",
+            "unknown": "Erro inesperado"
+        },
+        "error": {
+            "cannot_connect": "Non se puido conectar",
+            "cloud_credentials_incomplete": "Credenciais incompletas; enche o nome de usuario, o contrasinal e a rexi\u00f3n do servidor",
+            "cloud_login_error": "Non se puido iniciar sesi\u00f3n en Xiaomi Home; comproba as credenciais.",
+            "cloud_no_devices": "Non se atoparon dispositivos nesta conta de Xiaomi Home.",
+            "unknown_device": "Non se co\u00f1ece o modelo do dispositivo; non \u00e9 posible configurar o dispositivo co fluxo de configuraci\u00f3n.",
+            "wrong_token": "Erro de suma de comprobaci\u00f3n, token incorrecto"
+        },
+        "flow_title": "{name}",
+        "step": {
+            "cloud": {
+                "data": {
+                    "cloud_country": "Rexi\u00f3n do servidor",
+                    "cloud_password": "Contrasinal",
+                    "cloud_username": "Nome de usuario",
+                    "manual": "Configurar manualmente (non recomendado)"
+                },
+                "description": "Inicia sesi\u00f3n en Xiaomi Home; consulta {country_servers_url} para saber que rexi\u00f3n do servidor usar."
+            },
+            "connect": {
+                "data": {
+                    "model": "Modelo do dispositivo"
+                }
+            },
+            "manual": {
+                "data": {
+                    "host": "Enderezo IP",
+                    "token": "Token de API"
+                },
+                "description": "Necesitar\u00e1s o token da API de 32 caracteres; consulta {retrieving_token_url} para ver as instruci\u00f3ns. Ten en conta que este token da API \u00e9 diferente da clave que usa a integraci\u00f3n Xiaomi Aqara."
+            },
+            "reauth_confirm": {
+                "description": "A integraci\u00f3n Xiaomi Home ten que volver autenticar a t\u00faa conta para actualizar os tokens ou engadir as credenciais que faltan.",
+                "title": "A autenticaci\u00f3n caducou para {name}"
+            },
+            "select": {
+                "data": {
+                    "select_device": "Dispositivo"
+                },
+                "description": "Selecciona o dispositivo Xiaomi Home que configurar."
+            }
+        }
+    },
+    "entity": {
+        "binary_sensor": {
+            "is_water_box_attached": {
+                "name": "Mopa colocada"
+            },
+            "is_water_box_carriage_attached": {
+                "name": "Mopa colocada"
+            },
+            "is_water_shortage": {
+                "name": "Falta de auga"
+            },
+            "no_water": {
+                "name": "Dep\u00f3sito de auga baleiro"
+            },
+            "powersupply_attached": {
+                "name": "Fonte de alimentaci\u00f3n"
+            },
+            "ptc_status": {
+                "name": "Estado da calefacci\u00f3n auxiliar"
+            },
+            "water_tank_detached": {
+                "name": "Dep\u00f3sito de auga"
+            }
+        },
+        "button": {
+            "reset_dust_filter": {
+                "name": "Restablecer o filtro do po"
+            },
+            "reset_upper_filter": {
+                "name": "Restablecer o filtro superior"
+            },
+            "reset_vacuum_filter": {
+                "name": "Restablecer o filtro"
+            },
+            "reset_vacuum_main_brush": {
+                "name": "Restablecer o cepillo principal"
+            },
+            "reset_vacuum_sensor_dirty": {
+                "name": "Restablecer a sucidade do sensor"
+            },
+            "reset_vacuum_side_brush": {
+                "name": "Restablecer o cepillo lateral"
+            }
+        },
+        "fan": {
+            "generic_fan": {
+                "state_attributes": {
+                    "preset_mode": {
+                        "state": {
+                            "nature": "Natureza",
+                            "normal": "Normal"
+                        }
+                    }
+                }
+            }
+        },
+        "number": {
+            "angle": {
+                "name": "\u00c1ngulo de oscilaci\u00f3n"
+            },
+            "delay_off_countdown": {
+                "name": "Conta atr\u00e1s do apagado retardado"
+            },
+            "fan_level": {
+                "name": "Nivel do ventilador"
+            },
+            "favorite_level": {
+                "name": "Nivel favorito"
+            },
+            "favorite_rpm": {
+                "name": "Velocidade do motor favorita"
+            },
+            "led_brightness": {
+                "name": "Brillo do LED"
+            },
+            "led_brightness_level": {
+                "name": "Brillo do LED"
+            },
+            "motor_speed": {
+                "name": "Velocidade do motor"
+            },
+            "volume": {
+                "name": "Volume"
+            }
+        },
+        "select": {
+            "airpurifier_mode": {
+                "name": "Modo",
+                "state": {
+                    "auto": "Autom\u00e1tico",
+                    "favorite": "Favorito",
+                    "silent": "Silencioso"
+                }
+            },
+            "display_orientation": {
+                "name": "Orientaci\u00f3n da pantalla",
+                "state": {
+                    "forward": "Adiante",
+                    "left": "Esquerda",
+                    "right": "Dereita"
+                }
+            },
+            "led_brightness": {
+                "name": "Brillo do LED",
+                "state": {
+                    "bright": "Brillante",
+                    "dim": "Tenue",
+                    "off": "Apagado"
+                }
+            },
+            "ptc_level": {
+                "name": "Nivel da calor auxiliar",
+                "state": {
+                    "high": "Alto",
+                    "low": "Baixo",
+                    "medium": "Media"
+                }
+            }
+        },
+        "sensor": {
+            "actual_speed": {
+                "name": "Velocidade real"
+            },
+            "air_quality": {
+                "name": "Calidade do aire"
+            },
+            "air_quality_index": {
+                "name": "\u00cdndice de calidade do aire"
+            },
+            "area": {
+                "name": "\u00daltima \u00e1rea limpa"
+            },
+            "clean_area": {
+                "name": "\u00c1rea limpa actual"
+            },
+            "clean_time": {
+                "name": "Duraci\u00f3n da limpeza actual"
+            },
+            "control_speed": {
+                "name": "Velocidade de control"
+            },
+            "count": {
+                "name": "N\u00famero total de limpezas"
+            },
+            "dnd_end": {
+                "name": "Fin de non molestar"
+            },
+            "dnd_start": {
+                "name": "Inicio de non molestar"
+            },
+            "duration": {
+                "name": "Duraci\u00f3n da \u00faltima limpeza"
+            },
+            "dust_collection_count": {
+                "name": "N\u00famero total de recollidas de po"
+            },
+            "dust_filter_life_remaining": {
+                "name": "Vida restante do filtro do po"
+            },
+            "dust_filter_life_remaining_days": {
+                "name": "D\u00edas de vida restante do filtro do po"
+            },
+            "favorite_speed": {
+                "name": "Velocidade favorita"
+            },
+            "filter_hours_used": {
+                "name": "Uso do filtro"
+            },
+            "filter_left": {
+                "name": "Vida restante do filtro"
+            },
+            "filter_left_time": {
+                "name": "Vida \u00fatil restante do filtro"
+            },
+            "filter_life_remaining": {
+                "name": "Vida restante do filtro"
+            },
+            "illuminance": {
+                "name": "Iluminancia"
+            },
+            "last_clean_end": {
+                "name": "Fin da \u00faltima limpeza"
+            },
+            "last_clean_start": {
+                "name": "Inicio da \u00faltima limpeza"
+            },
+            "load_power": {
+                "name": "Potencia da carga"
+            },
+            "main_brush_left": {
+                "name": "Cepillo principal restante"
+            },
+            "motor2_speed": {
+                "name": "Velocidade do segundo motor"
+            },
+            "motor_speed": {
+                "name": "Velocidade do motor"
+            },
+            "purify_volume": {
+                "name": "Volume purificado"
+            },
+            "sensor_dirty_left": {
+                "name": "Tempo restante ata a limpeza do sensor"
+            },
+            "side_brush_left": {
+                "name": "Cepillo lateral restante"
+            },
+            "total_area": {
+                "name": "\u00c1rea total limpa"
+            },
+            "total_duration": {
+                "name": "Duraci\u00f3n total"
+            },
+            "tvoc": {
+                "name": "TVOC"
+            },
+            "upper_filter_life_remaining": {
+                "name": "Vida restante do filtro superior"
+            },
+            "upper_filter_life_remaining_days": {
+                "name": "D\u00edas de vida restante do filtro superior"
+            },
+            "use_time": {
+                "name": "Tempo de uso"
+            },
+            "water_level": {
+                "name": "Nivel de auga"
+            }
+        },
+        "switch": {
+            "anion": {
+                "name": "Ionizador"
+            },
+            "auto_detect": {
+                "name": "Detecci\u00f3n autom\u00e1tica"
+            },
+            "buzzer": {
+                "name": "Zumbador"
+            },
+            "child_lock": {
+                "name": "Bloqueo infantil"
+            },
+            "clean_mode": {
+                "name": "Modo limpeza"
+            },
+            "display": {
+                "name": "Visualizaci\u00f3n"
+            },
+            "dry": {
+                "name": "Modo secado"
+            },
+            "ionizer": {
+                "name": "Ionizador"
+            },
+            "learn_mode": {
+                "name": "Modo de aprendizaxe"
+            },
+            "led": {
+                "name": "LED"
+            },
+            "ptc": {
+                "name": "Calor auxiliar"
+            }
+        }
+    },
+    "exceptions": {
+        "invalid_fan_speed": {
+            "message": "Non se reco\u00f1ece a velocidade do ventilador {fan_speed}. As velocidades v\u00e1lidas son: {fan_speeds}."
+        },
+        "unsupported_model": {
+            "message": "Modelo de dispositivo Xiaomi Miio non compatible: {model}"
+        }
+    },
+    "options": {
+        "error": {
+            "cloud_credentials_incomplete": "Credenciais incompletas; enche o nome de usuario, o contrasinal e a rexi\u00f3n do servidor"
+        },
+        "step": {
+            "init": {
+                "data": {
+                    "cloud_subdevices": "Usar o servizo Xiaomi Home para obter os subdispositivos conectados"
+                }
+            }
+        }
+    },
+    "services": {
+        "fan_reset_filter": {
+            "description": "Restablece a vida \u00fatil e o uso do filtro.",
+            "name": "Restablecer o filtro do ventilador"
+        },
+        "fan_set_extra_features": {
+            "description": "Manipula un rexistro de almacenamento que anuncia funci\u00f3ns adicionais. A aplicaci\u00f3n Mi Home aval\u00eda o valor. Co valor 1 desbloqu\u00e9ase na aplicaci\u00f3n unha funci\u00f3n chamada \"modo turbo\".",
+            "fields": {
+                "features": {
+                    "description": "Enteiro; os valores co\u00f1ecidos son 0 (predeterminado) e 1 (modo turbo).",
+                    "name": "Funcionalidades"
+                }
+            },
+            "name": "Definir as funci\u00f3ns adicionais do ventilador"
+        },
+        "light_eyecare_mode_off": {
+            "description": "Desactiva o modo de coidado da vista dunha luz (S\u00d3 EYECARE SMART LAMP 2).",
+            "name": "Desactivar o modo de coidado da vista da luz"
+        },
+        "light_eyecare_mode_on": {
+            "description": "Activa o modo de coidado da vista dunha luz (S\u00d3 EYECARE SMART LAMP 2).",
+            "name": "Activar o modo de coidado da vista da luz"
+        },
+        "light_night_light_mode_off": {
+            "description": "Desactiva o modo de luz nocturna dunha luz (S\u00d3 EYECARE SMART LAMP 2).",
+            "name": "Desactivar o modo de luz nocturna"
+        },
+        "light_night_light_mode_on": {
+            "description": "Activa o modo de luz nocturna dunha luz (S\u00d3 EYECARE SMART LAMP 2).",
+            "name": "Activar o modo de luz nocturna"
+        },
+        "light_reminder_off": {
+            "description": "Desactiva o recordatorio/notificaci\u00f3n de fatiga visual (S\u00d3 EYECARE SMART LAMP 2).",
+            "name": "Desactivar o recordatorio da luz"
+        },
+        "light_reminder_on": {
+            "description": "Activa o recordatorio/notificaci\u00f3n de fatiga visual (S\u00d3 EYECARE SMART LAMP 2).",
+            "name": "Activar o recordatorio da luz"
+        },
+        "light_set_delayed_turn_off": {
+            "description": "Define o apagado diferido dunha luz.",
+            "fields": {
+                "time_period": {
+                    "description": "Per\u00edodo de tempo para o apagado diferido.",
+                    "name": "Per\u00edodo de tempo"
+                }
+            },
+            "name": "Definir o apagado diferido da luz"
+        },
+        "light_set_scene": {
+            "description": "Define unha escena fixa.",
+            "fields": {
+                "scene": {
+                    "description": "N\u00famero da escena fixa.",
+                    "name": "Escena"
+                }
+            },
+            "name": "Definir a escena da luz"
+        },
+        "remote_learn_command": {
+            "description": "Aprende unha orde IR. Selecciona **Executar a acci\u00f3n**, apunta o mando ao dispositivo IR e a orde aprendida mostrarase como notificaci\u00f3n en Visi\u00f3n xeral.",
+            "fields": {
+                "slot": {
+                    "description": "Define a ra\u00f1ura onde se garda a orde IR.",
+                    "name": "Ra\u00f1ura"
+                },
+                "timeout": {
+                    "description": "Define o tempo l\u00edmite para aprender a orde.",
+                    "name": "Tempo de espera"
+                }
+            },
+            "name": "Aprender unha orde do mando"
+        },
+        "remote_set_led_off": {
+            "description": "Apaga o LED azul do mando.",
+            "name": "Apagar o LED do mando"
+        },
+        "remote_set_led_on": {
+            "description": "Acende o LED azul do mando.",
+            "name": "Acender o LED do mando"
+        },
+        "switch_set_power_mode": {
+            "description": "Define o modo de enerx\u00eda.",
+            "fields": {
+                "mode": {
+                    "description": "Modo de enerx\u00eda.",
+                    "name": "Modo"
+                }
+            },
+            "name": "Definir o modo de enerx\u00eda do interruptor"
+        },
+        "switch_set_power_price": {
+            "description": "Define o prezo da electricidade.",
+            "name": "Definir o prezo da electricidade do interruptor"
+        },
+        "switch_set_wifi_led_off": {
+            "description": "Apaga o LED wifi dun interruptor.",
+            "name": "Apagar o LED wifi do interruptor"
+        },
+        "switch_set_wifi_led_on": {
+            "description": "Acende o LED wifi dun interruptor.",
+            "name": "Acender o LED wifi do interruptor"
+        },
+        "vacuum_clean_segment": {
+            "description": "Comeza a limpar os segmentos/estancias indicados.",
+            "fields": {
+                "segments": {
+                    "description": "Os n\u00fameros de segmento/estancia que se limpan (un ou varios).",
+                    "name": "Segmentos"
+                }
+            },
+            "name": "Limpar un segmento co robot aspirador"
+        },
+        "vacuum_clean_zone": {
+            "description": "Comeza a limpeza nas zonas seleccionadas o n\u00famero de repetici\u00f3ns indicado.",
+            "fields": {
+                "repeats": {
+                    "description": "N\u00famero de repetici\u00f3ns de limpeza en cada zona.",
+                    "name": "Repetici\u00f3ns"
+                },
+                "zone": {
+                    "description": "Matriz de zonas. Cada zona \u00e9 unha matriz de 4 valores enteiros.",
+                    "name": "Zona"
+                }
+            },
+            "name": "Limpar unha zona co robot aspirador"
+        },
+        "vacuum_goto": {
+            "description": "Env\u00eda o robot \u00e1s coordenadas indicadas.",
+            "fields": {
+                "x_coord": {
+                    "description": "Coordenada X.",
+                    "name": "Coordenada X"
+                },
+                "y_coord": {
+                    "description": "Coordenada Y.",
+                    "name": "Coordenada Y"
+                }
+            },
+            "name": "Enviar o robot aspirador a"
+        },
+        "vacuum_remote_control_move": {
+            "description": "Controla remotamente o robot aspirador; aseg\u00farate antes de po\u00f1elo en modo de control remoto coa acci\u00f3n \u00abVacuum remote control start\u00bb.",
+            "fields": {
+                "duration": {
+                    "description": "Duraci\u00f3n do movemento.",
+                    "name": "Duraci\u00f3n"
+                },
+                "rotation": {
+                    "description": "Rotaci\u00f3n, entre -179 e 179 graos.",
+                    "name": "Rotaci\u00f3n"
+                },
+                "velocity": {
+                    "description": "Velocidade.",
+                    "name": "Velocidade"
+                }
+            },
+            "name": "Mover o aspirador co control remoto"
+        },
+        "vacuum_remote_control_move_step": {
+            "description": "Controla remotamente o robot aspirador; s\u00f3 fai un movemento e despois detense.",
+            "fields": {
+                "duration": {
+                    "description": "Duraci\u00f3n do movemento.",
+                    "name": "Duraci\u00f3n"
+                },
+                "rotation": {
+                    "description": "Rotaci\u00f3n.",
+                    "name": "Rotaci\u00f3n"
+                },
+                "velocity": {
+                    "description": "Velocidade.",
+                    "name": "Velocidade"
+                }
+            },
+            "name": "Paso de movemento do control remoto do robot aspirador"
+        },
+        "vacuum_remote_control_start": {
+            "description": "Inicia o control remoto do robot aspirador. Despois podes movelo coa acci\u00f3n \u00abMovemento do control remoto do robot aspirador\u00bb e, cando remates, usa \u00abDeter o control remoto do robot aspirador\u00bb.",
+            "name": "Iniciar o control remoto do robot aspirador"
+        },
+        "vacuum_remote_control_stop": {
+            "description": "Det\u00e9n o modo de control remoto do robot aspirador.",
+            "name": "Deter o control remoto do robot aspirador"
+        }
+    }
+}

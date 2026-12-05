@@ -4,6 +4,7 @@
             "already_configured": "Apparaat is al geconfigureerd",
             "incomplete_info": "Onvolledige gegevens voor het instellen van het apparaat; er is geen host of token opgegeven.",
             "not_xiaomi_miio": "Het apparaat wordt (nog) niet ondersteund door de Xiaomi Home-integratie.",
+            "unique_id_mismatch": "Het apparaat op dit adres is niet het apparaat dat oorspronkelijk is ingesteld.",
             "unknown": "Onverwachte fout"
         },
         "error": {
@@ -11,7 +12,8 @@
             "cloud_credentials_incomplete": "Inloggegevens zijn onvolledig. Vul de gebruikersnaam, het wachtwoord en de serverregio in.",
             "cloud_login_error": "Het is niet gelukt om in te loggen bij Xiaomi Home. Controleer je inloggegevens.",
             "cloud_no_devices": "Er zijn geen apparaten gevonden in dit Xiaomi Home-account.",
-            "unknown_device": "Het apparaatmodel is niet bekend, kan het apparaat niet instellen met config flow.",
+            "unknown": "Onverwachte fout",
+            "unknown_device": "Het apparaatmodel is onbekend. Het apparaat kan niet via de configuratieflow worden ingesteld.",
             "wrong_token": "Checksum-fout, verkeerd token"
         },
         "flow_title": "{name}",
@@ -23,7 +25,7 @@
                     "cloud_username": "Gebruikersnaam",
                     "manual": "Handmatig configureren (niet aanbevolen)"
                 },
-                "description": "Log in op de Xiaomi Miio-cloud, zie {country_servers_url} voor de te gebruiken cloudserver."
+                "description": "Log in bij Xiaomi Home. Zie {country_servers_url} voor de te gebruiken serverregio."
             },
             "connect": {
                 "data": {
@@ -35,11 +37,18 @@
                     "host": "IP-adres",
                     "token": "API-token"
                 },
-                "description": "Je hebt het 32-tekens lange API-token nodig, zie {retrieving_token_url} voor instructies. Houd er rekening mee dat deze API-token verschilt van de sleutel die wordt gebruikt door de Xiaomi Aqara-integratie."
+                "description": "Je hebt het 32 tekens lange API-token nodig, zie {retrieving_token_url} voor instructies. Houd er rekening mee dat dit API-token verschilt van de sleutel die wordt gebruikt door de Xiaomi Aqara-integratie."
             },
             "reauth_confirm": {
                 "description": "De Xiaomi Home-integratie moet je account opnieuw verifi\u00ebren om de tokens bij te werken of ontbrekende inloggegevens toe te voegen.",
                 "title": "Authenticatie is verlopen voor {name}"
+            },
+            "reconfigure": {
+                "data": {
+                    "host": "IP-adres",
+                    "token": "API-token"
+                },
+                "description": "Je hebt het 32 tekens lange API-token nodig, zie {retrieving_token_url} voor instructies. Houd er rekening mee dat dit API-token verschilt van de sleutel die wordt gebruikt door de Xiaomi Aqara-integratie."
             },
             "select": {
                 "data": {
@@ -56,6 +65,41 @@
             },
             "is_water_box_carriage_attached": {
                 "name": "Dweil bevestigd"
+            },
+            "is_water_shortage": {
+                "name": "Watertekort"
+            },
+            "no_water": {
+                "name": "Watertank leeg"
+            },
+            "powersupply_attached": {
+                "name": "Voeding"
+            },
+            "ptc_status": {
+                "name": "Status bijverwarming"
+            },
+            "water_tank_detached": {
+                "name": "Watertank"
+            }
+        },
+        "button": {
+            "reset_dust_filter": {
+                "name": "Stoffilter resetten"
+            },
+            "reset_upper_filter": {
+                "name": "Bovenste filter resetten"
+            },
+            "reset_vacuum_filter": {
+                "name": "Filter resetten"
+            },
+            "reset_vacuum_main_brush": {
+                "name": "Hoofdborstel resetten"
+            },
+            "reset_vacuum_sensor_dirty": {
+                "name": "Sensorvervuiling resetten"
+            },
+            "reset_vacuum_side_brush": {
+                "name": "Zijborstel resetten"
             }
         },
         "fan": {
@@ -70,8 +114,38 @@
                 }
             }
         },
+        "number": {
+            "angle": {
+                "name": "Oscillatiehoek"
+            },
+            "delay_off_countdown": {
+                "name": "Aftellen vertraagd uitschakelen"
+            },
+            "fan_level": {
+                "name": "Ventilatorniveau"
+            },
+            "favorite_level": {
+                "name": "Voorkeursniveau"
+            },
+            "favorite_rpm": {
+                "name": "Voorkeursmotorsnelheid"
+            },
+            "led_brightness": {
+                "name": "LED-helderheid"
+            },
+            "led_brightness_level": {
+                "name": "LED-helderheid"
+            },
+            "motor_speed": {
+                "name": "Motorsnelheid"
+            },
+            "volume": {
+                "name": "Volume"
+            }
+        },
         "select": {
             "airpurifier_mode": {
+                "name": "Modus",
                 "state": {
                     "auto": "Automatisch",
                     "favorite": "Voorkeur",
@@ -79,6 +153,7 @@
                 }
             },
             "display_orientation": {
+                "name": "Ori\u00ebntatie display",
                 "state": {
                     "forward": "Vooruit",
                     "left": "Links",
@@ -86,13 +161,15 @@
                 }
             },
             "led_brightness": {
+                "name": "LED-helderheid",
                 "state": {
                     "bright": "Helder",
-                    "dim": "Dimmen",
+                    "dim": "Gedimd",
                     "off": "Uit"
                 }
             },
             "ptc_level": {
+                "name": "Niveau bijverwarming",
                 "state": {
                     "high": "Hoog",
                     "low": "Laag",
@@ -101,12 +178,157 @@
             }
         },
         "sensor": {
+            "actual_speed": {
+                "name": "Werkelijke snelheid"
+            },
+            "air_quality": {
+                "name": "Luchtkwaliteit"
+            },
+            "air_quality_index": {
+                "name": "Luchtkwaliteitsindex"
+            },
+            "area": {
+                "name": "Oppervlak laatste schoonmaak"
+            },
+            "clean_area": {
+                "name": "Oppervlak huidige schoonmaak"
+            },
+            "clean_time": {
+                "name": "Duur huidige schoonmaak"
+            },
+            "control_speed": {
+                "name": "Regelsnelheid"
+            },
+            "count": {
+                "name": "Totaal aantal schoonmaakbeurten"
+            },
+            "dnd_end": {
+                "name": "Einde niet storen"
+            },
+            "dnd_start": {
+                "name": "Start niet storen"
+            },
+            "duration": {
+                "name": "Duur laatste schoonmaak"
+            },
+            "dust_collection_count": {
+                "name": "Totaal aantal keren stof opgevangen"
+            },
+            "dust_filter_life_remaining": {
+                "name": "Resterende levensduur stoffilter"
+            },
+            "dust_filter_life_remaining_days": {
+                "name": "Resterende levensduur stoffilter in dagen"
+            },
+            "favorite_speed": {
+                "name": "Voorkeurssnelheid"
+            },
+            "filter_hours_used": {
+                "name": "Filtergebruik"
+            },
+            "filter_left": {
+                "name": "Filter resterend"
+            },
+            "filter_left_time": {
+                "name": "Resterende levensduur filter"
+            },
+            "filter_life_remaining": {
+                "name": "Resterende levensduur filter"
+            },
             "illuminance": {
-                "name": "Licht"
+                "name": "Verlichtingssterkte"
+            },
+            "last_clean_end": {
+                "name": "Einde laatste schoonmaak"
+            },
+            "last_clean_start": {
+                "name": "Start laatste schoonmaakbeurt"
+            },
+            "load_power": {
+                "name": "Belastingsvermogen"
+            },
+            "main_brush_left": {
+                "name": "Hoofdborstel resterend"
+            },
+            "motor2_speed": {
+                "name": "Snelheid tweede motor"
+            },
+            "motor_speed": {
+                "name": "Motorsnelheid"
+            },
+            "purify_volume": {
+                "name": "Gezuiverd volume"
+            },
+            "sensor_dirty_left": {
+                "name": "Sensorvervuiling resterend"
+            },
+            "side_brush_left": {
+                "name": "Zijborstel resterend"
+            },
+            "total_area": {
+                "name": "Totaal gereinigd oppervlak"
+            },
+            "total_duration": {
+                "name": "Totale duur"
+            },
+            "tvoc": {
+                "name": "TVOC"
+            },
+            "upper_filter_life_remaining": {
+                "name": "Resterende levensduur bovenste filter"
+            },
+            "upper_filter_life_remaining_days": {
+                "name": "Resterende levensduur bovenste filter in dagen"
+            },
+            "use_time": {
+                "name": "Gebruiksduur"
             },
             "water_level": {
                 "name": "Waterpeil"
             }
+        },
+        "switch": {
+            "anion": {
+                "name": "Ionisator"
+            },
+            "auto_detect": {
+                "name": "Automatische detectie"
+            },
+            "buzzer": {
+                "name": "Zoemer"
+            },
+            "child_lock": {
+                "name": "Kinderslot"
+            },
+            "clean_mode": {
+                "name": "Reinigingsmodus"
+            },
+            "display": {
+                "name": "Scherm"
+            },
+            "dry": {
+                "name": "Droogmodus"
+            },
+            "ionizer": {
+                "name": "Ionisator"
+            },
+            "learn_mode": {
+                "name": "Leermodus"
+            },
+            "led": {
+                "name": "LED"
+            },
+            "ptc": {
+                "name": "Bijverwarming"
+            }
+        }
+    },
+    "exceptions": {
+        "invalid_fan_speed": {
+            "message": "Ventilatorsnelheid {fan_speed} wordt niet herkend. Geldige snelheden zijn: {fan_speeds}."
+        },
+        "unsupported_model": {
+            "message": "Niet-ondersteund Xiaomi Miio-apparaatmodel: {model}"
         }
     },
     "options": {
@@ -122,142 +344,195 @@
         }
     },
     "services": {
+        "fan_reset_filter": {
+            "description": "Zet de levensduur en het gebruik van het filter terug.",
+            "name": "Filter van ventilator resetten"
+        },
         "fan_set_extra_features": {
+            "description": "Past een opslagregister aan dat extra functies aankondigt. De Mi Home-app leest de waarde uit. Bij waarde 1 wordt in de app een functie met de naam \"turbo mode\" ontgrendeld.",
             "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
+                "features": {
+                    "description": "Geheel getal, bekende waarden zijn 0 (standaard) en 1 (turbomodus).",
+                    "name": "Functies"
                 }
-            }
+            },
+            "name": "Extra functies van ventilator instellen"
         },
         "light_eyecare_mode_off": {
             "description": "Schakelt de oogbeschermingsmodus van een lamp uit (ALLEEN EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
-                }
-            }
+            "name": "Oogzorgmodus van lamp uitschakelen"
         },
         "light_eyecare_mode_on": {
             "description": "Schakelt de oogbeschermingsmodus van een lamp in (ALLEEN EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
-                }
-            }
+            "name": "Oogzorgmodus van lamp inschakelen"
         },
         "light_night_light_mode_off": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
-                }
-            }
+            "description": "Schakelt de nachtlichtmodus van een lamp uit (ALLEEN EYECARE SMART LAMP 2).",
+            "name": "Nachtlichtmodus van lamp uitschakelen"
         },
         "light_night_light_mode_on": {
-            "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
-                }
-            }
+            "description": "Schakelt de nachtlichtmodus van een lamp in (ALLEEN EYECARE SMART LAMP 2).",
+            "name": "Nachtlichtmodus van lamp inschakelen"
         },
         "light_reminder_off": {
             "description": "Schakelt de herinnering/notificatie voor oogvermoeidheid uit (ALLEEN VOOR EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
-                }
-            }
+            "name": "Herinnering van lamp uitschakelen"
         },
         "light_reminder_on": {
             "description": "Schakelt de herinnering/notificatie voor oogvermoeidheid in (ALLEEN VOOR EYECARE SMART LAMP 2).",
+            "name": "Herinnering van lamp inschakelen"
+        },
+        "light_set_delayed_turn_off": {
+            "description": "Stelt het vertraagd uitschakelen van een lamp in.",
             "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
+                "time_period": {
+                    "description": "Tijdsperiode voor het vertraagd uitschakelen.",
+                    "name": "Tijdsperiode"
                 }
-            }
+            },
+            "name": "Vertraagd uitschakelen van lamp instellen"
         },
         "light_set_scene": {
+            "description": "Stelt een vaste sc\u00e8ne in.",
             "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
+                "scene": {
+                    "description": "Nummer van de vaste sc\u00e8ne.",
+                    "name": "Sc\u00e8ne"
                 }
-            }
+            },
+            "name": "Sc\u00e8ne van lamp instellen"
+        },
+        "remote_learn_command": {
+            "description": "Leert een IR-opdracht. Selecteer **Actie uitvoeren**, richt de afstandsbediening op het IR-apparaat en de geleerde opdracht wordt als notificatie getoond in Overzicht.",
+            "fields": {
+                "slot": {
+                    "description": "Bepaal het slot waarin de IR-opdracht wordt opgeslagen.",
+                    "name": "Slot"
+                },
+                "timeout": {
+                    "description": "Bepaal de time-out waarbinnen de opdracht moet worden geleerd.",
+                    "name": "Time-out"
+                }
+            },
+            "name": "Opdracht leren met afstandsbediening"
+        },
+        "remote_set_led_off": {
+            "description": "Schakelt de blauwe LED van de afstandsbediening uit.",
+            "name": "LED van afstandsbediening uitschakelen"
+        },
+        "remote_set_led_on": {
+            "description": "Schakelt de blauwe LED van de afstandsbediening in.",
+            "name": "LED van afstandsbediening inschakelen"
         },
         "switch_set_power_mode": {
+            "description": "Stelt de energiemodus in.",
             "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
-                },
                 "mode": {
+                    "description": "Energiemodus.",
                     "name": "Modus"
                 }
-            }
+            },
+            "name": "Energiemodus van schakelaar instellen"
         },
         "switch_set_power_price": {
-            "description": "Stelt de energieprijs in.",
+            "description": "Stelt de stroomprijs in.",
             "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
-                },
-                "mode": {
-                    "description": "Stroomprijs",
-                    "name": "Modus"
+                "price": {
+                    "description": "Stroomprijs.",
+                    "name": "Prijs"
                 }
-            }
+            },
+            "name": "Stroomprijs van schakelaar instellen"
         },
         "switch_set_wifi_led_off": {
-            "description": "Schakelt het wifi-lampje van een switch uit.",
-            "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
-                }
-            },
-            "name": "Switch zet wifi-LED uit"
+            "description": "Schakelt het Wi-Fi-lampje van een switch uit.",
+            "name": "Wi-Fi-LED van switch uitschakelen"
         },
         "switch_set_wifi_led_on": {
-            "description": "Schakelt het wifi-lampje van een switch in.",
+            "description": "Schakelt het Wi-Fi-lampje van een switch in.",
+            "name": "Wi-Fi-LED van switch inschakelen"
+        },
+        "vacuum_clean_segment": {
+            "description": "Start het schoonmaken van de opgegeven segmenten/kamers.",
             "fields": {
-                "entity_id": {
-                    "name": "Entiteit ID"
+                "segments": {
+                    "description": "Het nummer of de nummers van de segmenten/kamers die schoongemaakt moeten worden.",
+                    "name": "Segmenten"
                 }
             },
-            "name": "Switch zet wifi-LED aan"
+            "name": "Segment schoonmaken met stofzuiger"
+        },
+        "vacuum_clean_zone": {
+            "description": "Start het schoonmaken in de geselecteerde gebieden met het opgegeven aantal herhalingen.",
+            "fields": {
+                "repeats": {
+                    "description": "Aantal schoonmaakherhalingen per zone.",
+                    "name": "Herhalingen"
+                },
+                "zone": {
+                    "description": "Lijst met zones. Elke zone is een lijst van 4 gehele getallen.",
+                    "name": "Zone"
+                }
+            },
+            "name": "Zone schoonmaken met stofzuiger"
         },
         "vacuum_goto": {
+            "description": "Stuurt de robot naar de opgegeven co\u00f6rdinaten.",
             "fields": {
                 "x_coord": {
-                    "description": "X co\u00f6rdinaat",
-                    "name": "X co\u00f6rdinaat"
+                    "description": "X-co\u00f6rdinaat.",
+                    "name": "X-co\u00f6rdinaat"
                 },
                 "y_coord": {
-                    "description": "Y co\u00f6rdinaat",
-                    "name": "Y co\u00f6rdinaat"
+                    "description": "Y-co\u00f6rdinaat.",
+                    "name": "Y-co\u00f6rdinaat"
                 }
-            }
+            },
+            "name": "Stofzuiger naar locatie sturen"
         },
         "vacuum_remote_control_move": {
+            "description": "Bestuurt de stofzuiger op afstand. Zet hem eerst in de modus voor afstandsbediening met de actie 'Afstandsbediening stofzuiger starten'.",
             "fields": {
                 "duration": {
+                    "description": "Duur van de beweging.",
                     "name": "Duur"
                 },
                 "rotation": {
-                    "description": "Rotatie, tussen -179 en 179 graden."
+                    "description": "Rotatie, tussen -179 en 179 graden.",
+                    "name": "Rotatie"
                 },
                 "velocity": {
                     "description": "Snelheid.",
                     "name": "Snelheid"
                 }
-            }
+            },
+            "name": "Stofzuiger op afstand bewegen"
         },
         "vacuum_remote_control_move_step": {
+            "description": "Bestuurt de stofzuiger op afstand, maakt \u00e9\u00e9n beweging en stopt dan.",
             "fields": {
                 "duration": {
+                    "description": "Duur van de beweging.",
                     "name": "Duur"
+                },
+                "rotation": {
+                    "description": "Rotatie.",
+                    "name": "Rotatie"
                 },
                 "velocity": {
                     "description": "Snelheid.",
                     "name": "Snelheid"
                 }
-            }
+            },
+            "name": "Stofzuiger op afstand \u00e9\u00e9n stap bewegen"
+        },
+        "vacuum_remote_control_start": {
+            "description": "Start de afstandsbediening van de stofzuiger. Daarna kun je hem bewegen met de actie 'Stofzuiger op afstand bewegen'. Gebruik als je klaar bent 'Afstandsbediening stofzuiger stoppen'.",
+            "name": "Afstandsbediening stofzuiger starten"
+        },
+        "vacuum_remote_control_stop": {
+            "description": "Stopt de modus voor afstandsbediening van de stofzuiger.",
+            "name": "Afstandsbediening stofzuiger stoppen"
         }
     }
 }

@@ -2,17 +2,19 @@
     "config": {
         "abort": {
             "already_configured": "Enheten \u00e4r redan konfigurerad",
-            "incomplete_info": "Ofullst\u00e4ndig information till installationsenheten, ingen v\u00e4rd eller token tillhandah\u00e5lls.",
+            "incomplete_info": "Ofullst\u00e4ndig information f\u00f6r att konfigurera enheten: ingen v\u00e4rdadress eller token har angetts.",
             "not_xiaomi_miio": "Enheten st\u00f6ds inte (\u00e4nnu) av Xiaomi Home-integrationen.",
+            "unique_id_mismatch": "Enheten p\u00e5 den h\u00e4r adressen \u00e4r inte den enhet som ursprungligen konfigurerades.",
             "unknown": "Ov\u00e4ntat fel"
         },
         "error": {
             "cannot_connect": "Det gick inte att ansluta",
-            "cloud_credentials_incomplete": "Uppgifterna \u00e4r ofullst\u00e4ndiga, v\u00e4nligen fyll i anv\u00e4ndarnamn, l\u00f6senord och serverregion",
-            "cloud_login_error": "Kunde inte logga in p\u00e5 Xiaomi Home, kontrollera anv\u00e4ndaruppgifterna.",
+            "cloud_credentials_incomplete": "Uppgifterna \u00e4r ofullst\u00e4ndiga. Fyll i anv\u00e4ndarnamn, l\u00f6senord och serverregion.",
+            "cloud_login_error": "Det gick inte att logga in p\u00e5 Xiaomi Home. Kontrollera inloggningsuppgifterna.",
             "cloud_no_devices": "Inga enheter hittades i detta Xiaomi Home-konto.",
-            "unknown_device": "Enhetsmodellen \u00e4r inte k\u00e4nd, kan inte st\u00e4lla in enheten med hj\u00e4lp av konfigurationsfl\u00f6de.",
-            "wrong_token": "Kontrollsummafel, fel token"
+            "unknown": "Ov\u00e4ntat fel",
+            "unknown_device": "Det g\u00e5r inte att konfigurera enheten via konfigurationsfl\u00f6det eftersom modellen \u00e4r ok\u00e4nd.",
+            "wrong_token": "Kontrollsummefel, felaktig token."
         },
         "flow_title": "{name}",
         "step": {
@@ -35,62 +37,69 @@
                     "host": "IP-adress",
                     "token": "API-token"
                 },
-                "description": "Du beh\u00f6ver API-token p\u00e5 32 tecken, se {retrieving_token_url} f\u00f6r instruktioner. Observera att denna API-token skiljer sig fr\u00e5n nyckeln som anv\u00e4nds av Xiaomi Aqara-integrationen."
+                "description": "Du beh\u00f6ver en API-token med 32 tecken. Se {retrieving_token_url} f\u00f6r instruktioner. Observera att denna API-token skiljer sig fr\u00e5n nyckeln som anv\u00e4nds av Xiaomi Aqara-integrationen."
             },
             "reauth_confirm": {
                 "description": "Xiaomi Home-integrationen m\u00e5ste autentisera ditt konto igen f\u00f6r att uppdatera tokens eller l\u00e4gga till saknade molnuppgifter.",
                 "title": "Autentiseringen har upph\u00f6rt att g\u00e4lla f\u00f6r {name}"
             },
+            "reconfigure": {
+                "data": {
+                    "host": "IP-adress",
+                    "token": "API-token"
+                },
+                "description": "Du beh\u00f6ver en API-token med 32 tecken. Se {retrieving_token_url} f\u00f6r instruktioner. Observera att denna API-token skiljer sig fr\u00e5n nyckeln som anv\u00e4nds av Xiaomi Aqara-integrationen."
+            },
             "select": {
                 "data": {
                     "select_device": "Enhet"
                 },
-                "description": "V\u00e4lj Xiaomi Home-enhet att st\u00e4lla in."
+                "description": "V\u00e4lj Xiaomi Home-enheten som ska st\u00e4llas in."
             }
         }
     },
     "entity": {
         "binary_sensor": {
             "is_water_box_attached": {
-                "name": "Moppen monterad"
+                "name": "Mopp monterad"
             },
             "is_water_box_carriage_attached": {
-                "name": "Moppen monterad"
+                "name": "Mopp monterad"
             },
             "is_water_shortage": {
                 "name": "Vattenbrist"
             },
             "no_water": {
-                "name": "Vattentank tom"
+                "name": "Vattentanken \u00e4r tom"
             },
             "powersupply_attached": {
-                "name": "Str\u00f6mf\u00f6rs\u00f6rjning"
+                "name": "Str\u00f6mf\u00f6rs\u00f6rjning ansluten"
             },
             "ptc_status": {
                 "name": "Status f\u00f6r tillsatsv\u00e4rme"
             },
             "water_tank_detached": {
-                "name": "Vattentank"
+                "name": "Vattentank ansluten"
             }
         },
         "button": {
             "reset_dust_filter": {
-                "name": "Nollst\u00e4ll dammfilter"
+                "name": "Nollst\u00e4ll dammfiltrets livsl\u00e4ngd"
             },
             "reset_upper_filter": {
-                "name": "Nollst\u00e4ll \u00f6vre filter"
+                "name": "Nollst\u00e4ll det \u00f6vre filtrets livsl\u00e4ngd"
             },
             "reset_vacuum_filter": {
-                "name": "Nollst\u00e4ll filter"
+                "name": "Nollst\u00e4ll filtrets livsl\u00e4ngd"
             },
             "reset_vacuum_main_brush": {
-                "name": "Nollst\u00e4ll huvudborste"
+                "name": "Nollst\u00e4ll huvudborstens livsl\u00e4ngd"
             },
             "reset_vacuum_sensor_dirty": {
-                "name": "\u00c5terst\u00e4ll sensor smutsig"
+                "name": "Nollst\u00e4ll sensorns livsl\u00e4ngd"
             },
             "reset_vacuum_side_brush": {
-                "name": "Nollst\u00e4ll sidoborste"
+                "name": "Nollst\u00e4ll sidoborstens livsl\u00e4ngd"
             }
         },
         "fan": {
@@ -110,7 +119,7 @@
                 "name": "Oscillationsvinkel"
             },
             "delay_off_countdown": {
-                "name": "Nedr\u00e4kning f\u00f6r delay off"
+                "name": "Nedr\u00e4kning till f\u00f6rdr\u00f6jd avst\u00e4ngning"
             },
             "fan_level": {
                 "name": "Fl\u00e4ktniv\u00e5"
@@ -119,13 +128,13 @@
                 "name": "Favoritniv\u00e5"
             },
             "favorite_rpm": {
-                "name": "Favorit motorhastighet"
+                "name": "Motorvarvtal f\u00f6r favoritl\u00e4get"
             },
             "led_brightness": {
-                "name": "LED ljusstyrka"
+                "name": "LED-ljusstyrka"
             },
             "led_brightness_level": {
-                "name": "LED ljusstyrka"
+                "name": "LED-ljusstyrka"
             },
             "motor_speed": {
                 "name": "Motorhastighet"
@@ -154,7 +163,7 @@
             "led_brightness": {
                 "name": "LED-ljusstyrka",
                 "state": {
-                    "bright": "Ljus",
+                    "bright": "Ljusstark",
                     "dim": "D\u00e4mpad",
                     "off": "Av"
                 }
@@ -170,22 +179,22 @@
         },
         "sensor": {
             "actual_speed": {
-                "name": "Faktisk hastighet"
+                "name": "Aktuell hastighet"
             },
             "air_quality": {
-                "name": "Luftkvalit\u00e9"
+                "name": "Luftkvalitet"
             },
             "air_quality_index": {
                 "name": "Luftkvalitetsindex"
             },
             "area": {
-                "name": "Senast rengjorda omr\u00e5de"
+                "name": "Yta som rengjordes senast"
             },
             "clean_area": {
-                "name": "Nuvarande rengjort omr\u00e5de"
+                "name": "Rengjord yta under aktuell st\u00e4dning"
             },
             "clean_time": {
-                "name": "Aktuell st\u00e4dad tid"
+                "name": "Varaktighet f\u00f6r p\u00e5g\u00e5ende st\u00e4dning"
             },
             "control_speed": {
                 "name": "Styrhastighet"
@@ -194,13 +203,13 @@
                 "name": "Totalt antal st\u00e4dningar"
             },
             "dnd_end": {
-                "name": "St\u00f6r ej slut"
+                "name": "Sluttid f\u00f6r St\u00f6r ej"
             },
             "dnd_start": {
-                "name": "St\u00f6r ej start"
+                "name": "Starttid f\u00f6r St\u00f6r ej"
             },
             "duration": {
-                "name": "Senaste l\u00e4ngd p\u00e5 st\u00e4dning"
+                "name": "Varaktighet f\u00f6r senaste st\u00e4dningen"
             },
             "dust_collection_count": {
                 "name": "Totalt antal dammuppsamlingar"
@@ -209,37 +218,37 @@
                 "name": "Dammfiltrets \u00e5terst\u00e5ende livsl\u00e4ngd"
             },
             "dust_filter_life_remaining_days": {
-                "name": "Dammfiltrets livsl\u00e4ngd \u00e5terst\u00e5ende dagar"
+                "name": "Dagar kvar av dammfiltrets livsl\u00e4ngd"
             },
             "favorite_speed": {
                 "name": "Favorithastighet"
             },
             "filter_hours_used": {
-                "name": "Filter anv\u00e4nt"
+                "name": "Filteranv\u00e4ndning"
             },
             "filter_left": {
-                "name": "Filter \u00e5terst\u00e5ende"
+                "name": "\u00c5terst\u00e5ende filterlivsl\u00e4ngd"
             },
             "filter_left_time": {
-                "name": "Filter \u00e5terst\u00e5ende livsl\u00e4ngd"
+                "name": "\u00c5terst\u00e5ende filtertid"
             },
             "filter_life_remaining": {
-                "name": "Filter \u00e5terst\u00e5ende livsl\u00e4ngd"
+                "name": "\u00c5terst\u00e5ende filterlivsl\u00e4ngd"
             },
             "illuminance": {
                 "name": "Belysningsstyrka"
             },
             "last_clean_end": {
-                "name": "Senaste slut f\u00f6r st\u00e4dning"
+                "name": "Senaste st\u00e4dningens sluttid"
             },
             "last_clean_start": {
-                "name": "Senaste start f\u00f6r st\u00e4dning"
+                "name": "Senaste st\u00e4dningens starttid"
             },
             "load_power": {
-                "name": "Last effekt"
+                "name": "Lasteffekt"
             },
             "main_brush_left": {
-                "name": "Huvudborste \u00e5terst\u00e5ende"
+                "name": "\u00c5terst\u00e5ende livsl\u00e4ngd f\u00f6r huvudborsten"
             },
             "motor2_speed": {
                 "name": "Andra motorns hastighet"
@@ -248,31 +257,31 @@
                 "name": "Motorhastighet"
             },
             "purify_volume": {
-                "name": "Reng\u00f6ring volym"
+                "name": "Renad luftvolym"
             },
             "sensor_dirty_left": {
-                "name": "Sensorer smuts \u00e5terst\u00e5ende"
+                "name": "Tid kvar till sensorreng\u00f6ring"
             },
             "side_brush_left": {
-                "name": "Sidoborste \u00e5terst\u00e5ende"
+                "name": "\u00c5terst\u00e5ende livsl\u00e4ngd f\u00f6r sidoborsten"
             },
             "total_area": {
-                "name": "St\u00e4dat omr\u00e5de totalt"
+                "name": "Total st\u00e4dyta"
             },
             "total_duration": {
-                "name": "Total varaktighet"
+                "name": "Total st\u00e4dtid"
             },
             "tvoc": {
-                "name": "TVOC (kemikaliesensor)"
+                "name": "TVOC"
             },
             "upper_filter_life_remaining": {
-                "name": "\u00d6vre filter livsl\u00e4ngd \u00e5terst\u00e5ende"
+                "name": "\u00c5terst\u00e5ende livsl\u00e4ngd f\u00f6r \u00f6vre filtret"
             },
             "upper_filter_life_remaining_days": {
-                "name": "\u00d6vre filtrets livsl\u00e4ngd \u00e5terst\u00e5ende dagar"
+                "name": "\u00c5terst\u00e5ende dagar av \u00f6vre filtrets livsl\u00e4ngd"
             },
             "use_time": {
-                "name": "Anv\u00e4nd tid"
+                "name": "Anv\u00e4ndningstid"
             },
             "water_level": {
                 "name": "Vattenniv\u00e5"
@@ -283,7 +292,7 @@
                 "name": "Joniserare"
             },
             "auto_detect": {
-                "name": "Auto-detektering"
+                "name": "Automatisk detektering"
             },
             "buzzer": {
                 "name": "Summer"
@@ -314,9 +323,17 @@
             }
         }
     },
+    "exceptions": {
+        "invalid_fan_speed": {
+            "message": "Fl\u00e4kthastigheten {fan_speed} k\u00e4nns inte igen. Giltiga hastigheter \u00e4r: {fan_speeds}."
+        },
+        "unsupported_model": {
+            "message": "Xiaomi Miio-enhetsmodellen st\u00f6ds inte: {model}"
+        }
+    },
     "options": {
         "error": {
-            "cloud_credentials_incomplete": "Uppgifterna \u00e4r ofullst\u00e4ndiga, v\u00e4nligen fyll i anv\u00e4ndarnamn, l\u00f6senord och serverregion"
+            "cloud_credentials_incomplete": "Uppgifterna \u00e4r ofullst\u00e4ndiga. Fyll i anv\u00e4ndarnamn, l\u00f6senord och serverregion."
         },
         "step": {
             "init": {
@@ -328,196 +345,122 @@
     },
     "services": {
         "fan_reset_filter": {
-            "description": "Nollst\u00e4ller filtrets livstid och anv\u00e4ndning.",
-            "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 Xiaomi Home-entiteten.",
-                    "name": "Entitets-ID"
-                }
-            },
-            "name": "Fl\u00e4kt \u00e5terst\u00e4ll filter"
+            "description": "Nollst\u00e4ller filtrets livsl\u00e4ngd och anv\u00e4ndningsdata.",
+            "name": "\u00c5terst\u00e4ll filtrets livsl\u00e4ngd"
         },
         "fan_set_extra_features": {
-            "description": "Manipulerar ett register som tillhandah\u00e5ller extra funktioner. Mi Home-appen utv\u00e4rderar v\u00e4rdet. En funktion som kallas \"turbo mode\" l\u00e5ses upp i appen p\u00e5 v\u00e4rde 1.",
+            "description": "\u00c4ndrar ett lagringsregister som anger extra funktioner. Mi Home-appen tolkar v\u00e4rdet. Funktionen \u201dturbol\u00e4ge\u201d aktiveras i appen n\u00e4r v\u00e4rdet \u00e4r 1.",
             "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 Xiaomi Home-entiteten.",
-                    "name": "Entitets-ID"
-                },
                 "features": {
-                    "description": "Heltal, k\u00e4nda v\u00e4rden \u00e4r 0 (standard) och 1 (turbol\u00e4ge).",
+                    "description": "Heltal. K\u00e4nda v\u00e4rden \u00e4r 0 (standard) och 1 (turbol\u00e4ge).",
                     "name": "Funktioner"
                 }
             },
-            "name": "Extra funktioner f\u00f6r fl\u00e4ktset"
+            "name": "St\u00e4ll in extra fl\u00e4ktfunktioner"
         },
         "light_eyecare_mode_off": {
             "description": "St\u00e4nger av \u00f6gonv\u00e5rdsl\u00e4get f\u00f6r en lampa (ENDAST EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 entiteten att agera p\u00e5.",
-                    "name": "Entitets-ID"
-                }
-            },
-            "name": "Ljust \u00f6gonv\u00e5rdsl\u00e4ge av"
+            "name": "St\u00e4ng av lampans \u00f6gonv\u00e5rdsl\u00e4ge"
         },
         "light_eyecare_mode_on": {
             "description": "Sl\u00e5r p\u00e5 \u00f6gonv\u00e5rdsl\u00e4get f\u00f6r en lampa (ENDAST EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 entiteten att agera p\u00e5.",
-                    "name": "Entitets-ID"
-                }
-            },
-            "name": "Ljust \u00f6gonv\u00e5rdsl\u00e4ge p\u00e5"
+            "name": "Sl\u00e5 p\u00e5 lampans \u00f6gonv\u00e5rdsl\u00e4ge"
         },
         "light_night_light_mode_off": {
             "description": "St\u00e4nger av nattljusl\u00e4get f\u00f6r en lampa (ENDAST EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 entiteten att agera p\u00e5.",
-                    "name": "Entitets-ID"
-                }
-            },
-            "name": "Nattljusl\u00e4ge av"
+            "name": "St\u00e4ng av lampans nattljusl\u00e4ge"
         },
         "light_night_light_mode_on": {
             "description": "Sl\u00e5r p\u00e5 nattljusl\u00e4get f\u00f6r en lampa (ENDAST EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 entiteten att agera p\u00e5.",
-                    "name": "Entitets-ID"
-                }
-            },
-            "name": "Nattljusl\u00e4ge p\u00e5"
+            "name": "Sl\u00e5 p\u00e5 lampans nattljusl\u00e4ge"
         },
         "light_reminder_off": {
-            "description": "Inaktiverar p\u00e5minnelse om \u00f6gontr\u00f6tthet (ENDAST EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 entiteten att agera p\u00e5.",
-                    "name": "Entitets-ID"
-                }
-            },
-            "name": "Ljusp\u00e5minnelse av"
+            "description": "Inaktiverar aviseringen om \u00f6gontr\u00f6tthet (ENDAST EYECARE SMART LAMP 2).",
+            "name": "Inaktivera p\u00e5minnelse om \u00f6gontr\u00f6tthet"
         },
         "light_reminder_on": {
-            "description": "Aktiverar p\u00e5minnelse/meddelande om \u00f6gontr\u00f6tthet (ENDAST EYECARE SMART LAMP 2).",
-            "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 entiteten att agera p\u00e5.",
-                    "name": "Entitets-ID"
-                }
-            },
-            "name": "Ljusp\u00e5minnelse p\u00e5"
+            "description": "Aktiverar aviseringen om \u00f6gontr\u00f6tthet (ENDAST EYECARE SMART LAMP 2).",
+            "name": "Aktivera p\u00e5minnelse om \u00f6gontr\u00f6tthet"
         },
         "light_set_delayed_turn_off": {
             "description": "St\u00e4ller in f\u00f6rdr\u00f6jd sl\u00e4ckning av en lampa.",
             "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 lampentiteten.",
-                    "name": "Entitets-ID"
-                },
                 "time_period": {
                     "description": "Tidsperiod f\u00f6r f\u00f6rdr\u00f6jd avst\u00e4ngning.",
                     "name": "Tidsperiod"
                 }
             },
-            "name": "F\u00f6rdr\u00f6jd avst\u00e4ngning av ljusupps\u00e4ttning"
+            "name": "St\u00e4ll in f\u00f6rdr\u00f6jd sl\u00e4ckning av lampa"
         },
         "light_set_scene": {
             "description": "St\u00e4ller in en fast scen.",
             "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 lampentiteten.",
-                    "name": "Entitets-ID"
-                },
                 "scene": {
                     "description": "Nummer p\u00e5 den fasta scenen.",
                     "name": "Scen"
                 }
             },
-            "name": "Ljuss\u00e4ttning scen"
+            "name": "St\u00e4ll in ljusscen"
         },
         "remote_learn_command": {
-            "description": "L\u00e4r in ett IR-kommando, tryck p\u00e5 \"Utf\u00f6r \u00e5tg\u00e4rd\", rikta fj\u00e4rrkontrollen mot IR-enheten och det inl\u00e4rda kommandot visas som ett meddelande i \u00d6versikt.",
+            "description": "L\u00e4r in ett IR-kommando. V\u00e4lj **Utf\u00f6r \u00e5tg\u00e4rd**, rikta fj\u00e4rrkontrollen mot IR-enheten, s\u00e5 visas det inl\u00e4rda kommandot som en avisering i \u00d6versikt.",
             "fields": {
                 "slot": {
-                    "description": "Definiera den kortplats som anv\u00e4nds f\u00f6r att spara IR-kommandot.",
-                    "name": "Slot"
+                    "description": "Ange platsen som anv\u00e4nds f\u00f6r att spara IR-kommandot.",
+                    "name": "Plats"
                 },
                 "timeout": {
-                    "description": "Definiera tidsgr\u00e4nsen innan kommandot m\u00e5ste l\u00e4ras in.",
-                    "name": "Timeout"
+                    "description": "Ange hur l\u00e4nge inl\u00e4rningen av IR-kommandot f\u00e5r p\u00e5g\u00e5.",
+                    "name": "Tidsgr\u00e4ns"
                 }
             },
-            "name": "Kommando f\u00f6r fj\u00e4rrinl\u00e4rning"
+            "name": "L\u00e4r in IR-kommando"
         },
         "remote_set_led_off": {
             "description": "St\u00e4nger av fj\u00e4rrkontrollens bl\u00e5 LED.",
-            "name": "Fj\u00e4rrkontroll st\u00e4ng av LED"
+            "name": "St\u00e4ng av fj\u00e4rrkontrollens LED"
         },
         "remote_set_led_on": {
             "description": "T\u00e4nder fj\u00e4rrkontrollens bl\u00e5 LED.",
-            "name": "Fj\u00e4rrkontroll sl\u00e5 p\u00e5 LED"
+            "name": "Sl\u00e5 p\u00e5 fj\u00e4rrkontrollens LED"
         },
         "switch_set_power_mode": {
-            "description": "St\u00e4ller in el-l\u00e4get.",
+            "description": "St\u00e4ller in str\u00f6ml\u00e4get.",
             "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 Xiaomi Home-entiteten.",
-                    "name": "Entitets-ID"
-                },
                 "mode": {
-                    "description": "El-l\u00e4ge",
+                    "description": "Str\u00f6ml\u00e4ge.",
                     "name": "L\u00e4ge"
                 }
             },
-            "name": "V\u00e4xla inst\u00e4llt el-l\u00e4ge"
+            "name": "St\u00e4ll in str\u00f6ml\u00e4ge"
         },
         "switch_set_power_price": {
             "description": "St\u00e4ller in elpriset.",
             "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 Xiaomi Home-entiteten.",
-                    "name": "Entitets-ID"
-                },
-                "mode": {
-                    "description": "Elpris",
-                    "name": "L\u00e4ge"
+                "price": {
+                    "description": "Elpris.",
+                    "name": "Pris"
                 }
             },
-            "name": "V\u00e4xlar inst\u00e4llt elpris"
+            "name": "St\u00e4ll in elpris"
         },
         "switch_set_wifi_led_off": {
-            "description": "Sl\u00e5r av Wi-Fi-LED:en p\u00e5 en switch.",
-            "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 Xiaomi Home-entiteten.",
-                    "name": "Entitets-ID"
-                }
-            },
-            "name": "St\u00e4ng av inst\u00e4lld Wi-Fi LED"
+            "description": "Sl\u00e5r av str\u00f6mbrytarens Wi-Fi-LED.",
+            "name": "St\u00e4ng av str\u00f6mbrytarens Wi-Fi-LED"
         },
         "switch_set_wifi_led_on": {
-            "description": "Sl\u00e5r p\u00e5 Wi-Fi-LED:en p\u00e5 en switch.",
-            "fields": {
-                "entity_id": {
-                    "description": "Namn p\u00e5 Xiaomi Home-entiteten.",
-                    "name": "Entitets-ID"
-                }
-            },
-            "name": "Sl\u00e5 p\u00e5 inst\u00e4lld Wi-Fi LED"
+            "description": "Sl\u00e5r p\u00e5 str\u00f6mbrytarens Wi-Fi-LED.",
+            "name": "Sl\u00e5 p\u00e5 str\u00f6mbrytarens Wi-Fi-LED"
         },
         "vacuum_clean_segment": {
-            "description": "Startar st\u00e4dning av de angivna segmenten/rummen.",
+            "description": "Startar st\u00e4dning av de angivna segmenten eller rummen.",
             "fields": {
                 "segments": {
-                    "description": "Det eller de segment/rumsnummer som ska st\u00e4das.",
+                    "description": "Numren p\u00e5 de segment eller rum som ska st\u00e4das.",
                     "name": "Segment"
                 }
             },
-            "name": "Dammsugare st\u00e4da segment"
+            "name": "St\u00e4da valda segment"
         },
         "vacuum_clean_zone": {
             "description": "Startar reng\u00f6ringen i de valda omr\u00e5dena f\u00f6r det antal upprepningar som anges.",
@@ -527,35 +470,35 @@
                     "name": "Upprepningar"
                 },
                 "zone": {
-                    "description": "Matris med zoner. Varje zon \u00e4r en matris med 4 heltalsv\u00e4rden.",
+                    "description": "Lista med zoner. Varje zon anges som en lista med fyra heltalsv\u00e4rden.",
                     "name": "Zon"
                 }
             },
-            "name": "Zon f\u00f6r dammsugning"
+            "name": "St\u00e4da valda zoner"
         },
         "vacuum_goto": {
             "description": "Skickar roboten till de angivna koordinaterna.",
             "fields": {
                 "x_coord": {
                     "description": "X-koordinat.",
-                    "name": "X koordinat"
+                    "name": "X-koordinat"
                 },
                 "y_coord": {
                     "description": "Y-koordinat.",
-                    "name": "Y koordinat"
+                    "name": "Y-koordinat"
                 }
             },
-            "name": "Punkt f\u00f6r dammsugaren att g\u00e5 till"
+            "name": "K\u00f6r dammsugaren till angivna koordinater"
         },
         "vacuum_remote_control_move": {
-            "description": "Fj\u00e4rrstyr dammsugaren, se till att du f\u00f6rst st\u00e4ller in den i fj\u00e4rrstyrningsl\u00e4ge med \u00e5tg\u00e4rden 'Vacuum remote control start'.",
+            "description": "Fj\u00e4rrstyr dammsugaren. Se till att du f\u00f6rst st\u00e4ller in den i fj\u00e4rrstyrningsl\u00e4ge med \u00e5tg\u00e4rden \u201dStarta fj\u00e4rrstyrning av dammsugare\u201d.",
             "fields": {
                 "duration": {
                     "description": "R\u00f6relsens varaktighet.",
                     "name": "Varaktighet"
                 },
                 "rotation": {
-                    "description": "Rotera, mellan -179 grader och 179 grader.",
+                    "description": "Rotation mellan \u2212179\u00b0 och 179\u00b0.",
                     "name": "Rotation"
                 },
                 "velocity": {
@@ -566,7 +509,7 @@
             "name": "Fj\u00e4rrstyr dammsugaren"
         },
         "vacuum_remote_control_move_step": {
-            "description": "Fj\u00e4rrstyr dammsugaren, g\u00f6r bara en r\u00f6relse och stannar sedan.",
+            "description": "Fj\u00e4rrstyr dammsugaren, utf\u00f6r endast en r\u00f6relse och stannar sedan.",
             "fields": {
                 "duration": {
                     "description": "R\u00f6relsens varaktighet.",
@@ -581,15 +524,15 @@
                     "name": "Hastighet"
                 }
             },
-            "name": "Dammsugare fj\u00e4rrstyrning flytta steg"
+            "name": "Fj\u00e4rrstyr dammsugaren ett steg"
         },
         "vacuum_remote_control_start": {
-            "description": "Startar fj\u00e4rrstyrning av dammsugaren. Du kan sedan flytta den med \u00e5tg\u00e4rden 'Vacuum remote control move', n\u00e4r du \u00e4r klar anv\u00e4nder du \u00e5tg\u00e4rden 'Vacuum remote control stop'.",
-            "name": "Dammsugare fj\u00e4rrstyrning start"
+            "description": "Startar fj\u00e4rrstyrning av dammsugaren. Du kan sedan flytta den med \u00e5tg\u00e4rden \u201dFj\u00e4rrstyr dammsugaren\u201d. N\u00e4r du \u00e4r klar anv\u00e4nder du \u00e5tg\u00e4rden \u201dStoppa fj\u00e4rrstyrning av dammsugare\u201d.",
+            "name": "Starta fj\u00e4rrstyrning av dammsugare"
         },
         "vacuum_remote_control_stop": {
             "description": "Stoppar dammsugarens fj\u00e4rrstyrningsl\u00e4ge.",
-            "name": "Dammsugare fj\u00e4rrstyrning stopp"
+            "name": "Stoppa fj\u00e4rrstyrning av dammsugare"
         }
     }
 }

@@ -120,21 +120,11 @@
     "services": {
         "fan_reset_filter": {
             "description": "\u05d0\u05d9\u05e4\u05d5\u05e1 \u05d0\u05d5\u05e8\u05da \u05d4\u05d7\u05d9\u05d9\u05dd \u05d5\u05d4\u05e9\u05d9\u05de\u05d5\u05e9 \u05d1\u05de\u05e1\u05e0\u05df.",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea Xiaomi Home.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                }
-            },
             "name": "\u05de\u05d0\u05d5\u05d5\u05e8\u05e8 \u05d0\u05d9\u05e4\u05e1 \u05d0\u05ea \u05d4\u05de\u05e1\u05e0\u05df"
         },
         "fan_set_extra_features": {
             "description": "\u05de\u05d1\u05e6\u05e2 \u05de\u05e0\u05d9\u05e4\u05d5\u05dc\u05e6\u05d9\u05d4 \u05d1\u05d0\u05d5\u05d2\u05e8 \u05d0\u05d7\u05e1\u05d5\u05df \u05d4\u05de\u05e4\u05e8\u05e1\u05dd \u05ea\u05db\u05d5\u05e0\u05d5\u05ea \u05e0\u05d5\u05e1\u05e4\u05d5\u05ea. \u05d4\u05d9\u05d9\u05e9\u05d5\u05dd Mi Home \u05de\u05e2\u05e8\u05d9\u05db\u05d4 \u05d0\u05ea \u05d4\u05e2\u05e8\u05da. \u05ea\u05db\u05d5\u05e0\u05d4 \u05d1\u05e9\u05dd \"\u05de\u05e6\u05d1 \u05d8\u05d5\u05e8\u05d1\u05d5\" \u05e0\u05e4\u05ea\u05d7\u05ea \u05d1\u05d0\u05e4\u05dc\u05d9\u05e7\u05e6\u05d9\u05d4 \u05d1\u05e2\u05e8\u05da 1.",
             "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea Xiaomi Home.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                },
                 "features": {
                     "description": "\u05de\u05e1\u05e4\u05e8\u05d9\u05dd \u05e9\u05dc\u05de\u05d9\u05dd, \u05e2\u05e8\u05db\u05d9\u05dd \u05d9\u05d3\u05d5\u05e2\u05d9\u05dd \u05d4\u05dd 0 (\u05d1\u05e8\u05d9\u05e8\u05ea \u05de\u05d7\u05d3\u05dc) \u05d5- 1 (\u05de\u05e6\u05d1 \u05d8\u05d5\u05e8\u05d1\u05d5).",
                     "name": "\u05ea\u05db\u05d5\u05e0\u05d5\u05ea"
@@ -144,71 +134,31 @@
         },
         "light_eyecare_mode_off": {
             "description": "\u05de\u05db\u05d1\u05d4 \u05d0\u05ea \u05de\u05e6\u05d1 \u05d4\u05e9\u05de\u05d9\u05e8\u05d4 \u05e2\u05dc \u05d4\u05e2\u05d9\u05e0\u05d9\u05d9\u05dd \u05e9\u05dc \u05d0\u05d5\u05e8 (EYECARE SMART LAMP 2 \u05d1\u05dc\u05d1\u05d3).",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea \u05e9\u05d1\u05e8\u05e6\u05d5\u05e0\u05da \u05dc\u05e4\u05e2\u05d5\u05dc \u05dc\u05e4\u05d9\u05d4.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                }
-            },
             "name": "\u05de\u05e6\u05d1 \u05ea\u05d0\u05d5\u05e8\u05ea \u05e9\u05de\u05d9\u05e8\u05d4 \u05e2\u05dc \u05d4\u05e2\u05d9\u05e0\u05d9\u05d9\u05dd \u05db\u05d1\u05d5\u05d9"
         },
         "light_eyecare_mode_on": {
             "description": "\u05de\u05e4\u05e2\u05d9\u05dc \u05d0\u05ea \u05de\u05e6\u05d1 \u05d4\u05e9\u05de\u05d9\u05e8\u05d4 \u05e2\u05dc \u05d4\u05e2\u05d9\u05e0\u05d9\u05d9\u05dd \u05e9\u05dc \u05d0\u05d5\u05e8 (EYECARE SMART LAMP 2 \u05d1\u05dc\u05d1\u05d3).",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea \u05e9\u05d1\u05e8\u05e6\u05d5\u05e0\u05da \u05dc\u05e4\u05e2\u05d5\u05dc \u05dc\u05e4\u05d9\u05d4.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                }
-            },
             "name": "\u05de\u05e6\u05d1 \u05ea\u05d0\u05d5\u05e8\u05ea \u05e9\u05de\u05d9\u05e8\u05d4 \u05e2\u05dc \u05d4\u05e2\u05d9\u05e0\u05d9\u05d9\u05dd \u05de\u05d5\u05e4\u05e2\u05dc"
         },
         "light_night_light_mode_off": {
             "description": "\u05de\u05db\u05d1\u05d4 \u05d0\u05ea \u05de\u05e6\u05d1 \u05ea\u05d0\u05d5\u05e8\u05ea \u05d4\u05dc\u05d9\u05dc\u05d4 \u05e9\u05dc \u05ea\u05d0\u05d5\u05e8\u05d4 (EYECARE SMART LAMP 2 \u05d1\u05dc\u05d1\u05d3).",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea \u05e9\u05d1\u05e8\u05e6\u05d5\u05e0\u05da \u05dc\u05e4\u05e2\u05d5\u05dc \u05dc\u05e4\u05d9\u05d4.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                }
-            },
             "name": "\u05de\u05e6\u05d1 \u05ea\u05d0\u05d5\u05e8\u05ea \u05dc\u05d9\u05dc\u05d4 \u05d1\u05d4\u05d9\u05e8\u05d4 \u05db\u05d1\u05d5\u05d9"
         },
         "light_night_light_mode_on": {
             "description": "\u05de\u05e4\u05e2\u05d9\u05dc \u05d0\u05ea \u05de\u05e6\u05d1 \u05ea\u05d0\u05d5\u05e8\u05ea \u05d4\u05dc\u05d9\u05dc\u05d4 \u05e9\u05dc \u05d0\u05d5\u05e8 (EYECARE SMART LAMP 2 \u05d1\u05dc\u05d1\u05d3).",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea \u05e9\u05d1\u05e8\u05e6\u05d5\u05e0\u05da \u05dc\u05e4\u05e2\u05d5\u05dc \u05dc\u05e4\u05d9\u05d4.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                }
-            },
             "name": "\u05de\u05e6\u05d1 \u05ea\u05d0\u05d5\u05e8\u05ea \u05dc\u05d9\u05dc\u05d4 \u05d1\u05d4\u05d9\u05e8\u05d4 \u05de\u05d5\u05e4\u05e2\u05dc"
         },
         "light_reminder_off": {
             "description": "\u05d4\u05e9\u05d1\u05ea\u05ea \u05ea\u05d6\u05db\u05d5\u05e8\u05ea/\u05d4\u05ea\u05e8\u05d0\u05d4 \u05e2\u05dc \u05e2\u05d9\u05d9\u05e4\u05d5\u05ea \u05d4\u05e2\u05d9\u05e0\u05d9\u05d9\u05dd (EYECARE SMART LAMP 2 \u05d1\u05dc\u05d1\u05d3).",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea \u05e9\u05d1\u05e8\u05e6\u05d5\u05e0\u05da \u05dc\u05e4\u05e2\u05d5\u05dc \u05dc\u05e4\u05d9\u05d4.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                }
-            },
             "name": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05e7\u05dc\u05d4 \u05db\u05d1\u05d5\u05d9\u05d4"
         },
         "light_reminder_on": {
             "description": "\u05d4\u05e4\u05e2\u05dc\u05ea \u05ea\u05d6\u05db\u05d5\u05e8\u05ea/\u05d4\u05ea\u05e8\u05d0\u05d4 \u05e2\u05dc \u05e2\u05d9\u05d9\u05e4\u05d5\u05ea \u05d4\u05e2\u05d9\u05e0\u05d9\u05d9\u05dd (EYECARE SMART LAMP 2 \u05d1\u05dc\u05d1\u05d3).",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea \u05e9\u05d1\u05e8\u05e6\u05d5\u05e0\u05da \u05dc\u05e4\u05e2\u05d5\u05dc \u05dc\u05e4\u05d9\u05d4.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                }
-            },
             "name": "\u05ea\u05d6\u05db\u05d5\u05e8\u05ea \u05e7\u05dc\u05d4 \u05de\u05d5\u05e4\u05e2\u05dc\u05ea"
         },
         "light_set_delayed_turn_off": {
             "description": "\u05de\u05d2\u05d3\u05d9\u05e8 \u05d0\u05ea \u05d4\u05db\u05d9\u05d1\u05d5\u05d9 \u05d4\u05de\u05d5\u05e9\u05d4\u05d4 \u05e9\u05dc \u05d4\u05d0\u05d5\u05e8.",
             "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d9\u05e9\u05d5\u05ea \u05d4\u05d0\u05d5\u05e8.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                },
                 "time_period": {
                     "description": "\u05e4\u05e8\u05e7 \u05d6\u05de\u05df \u05dc\u05db\u05d9\u05d1\u05d5\u05d9 \u05d4\u05de\u05d5\u05e9\u05d4\u05d4.",
                     "name": "\u05e4\u05e8\u05e7 \u05d6\u05de\u05df"
@@ -219,10 +169,6 @@
         "light_set_scene": {
             "description": "\u05d4\u05d2\u05d3\u05e8\u05ea \u05e1\u05e6\u05d9\u05e0\u05d4 \u05e7\u05d1\u05d5\u05e2\u05d4.",
             "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d9\u05e9\u05d5\u05ea \u05d4\u05d0\u05d5\u05e8.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                },
                 "scene": {
                     "description": "\u05de\u05e1\u05e4\u05e8 \u05d4\u05e1\u05e6\u05e0\u05d4 \u05d4\u05e7\u05d1\u05d5\u05e2\u05d4.",
                     "name": "\u05e1\u05e6\u05e0\u05d4"
@@ -255,10 +201,6 @@
         "switch_set_power_mode": {
             "description": "\u05d4\u05d2\u05d3\u05e8\u05ea \u05de\u05e6\u05d1 \u05e6\u05e8\u05d9\u05db\u05ea \u05d4\u05d7\u05e9\u05de\u05dc.",
             "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea Xiaomi Home.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                },
                 "mode": {
                     "description": "\u05de\u05e6\u05d1 \u05e6\u05e8\u05d9\u05db\u05ea \u05d7\u05e9\u05de\u05dc.",
                     "name": "\u05de\u05e6\u05d1"
@@ -268,36 +210,14 @@
         },
         "switch_set_power_price": {
             "description": "\u05d4\u05d2\u05d3\u05e8\u05ea \u05de\u05d7\u05d9\u05e8 \u05d4\u05d7\u05e9\u05de\u05dc.",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea Xiaomi Home.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                },
-                "mode": {
-                    "description": "\u05de\u05d7\u05d9\u05e8 \u05d7\u05e9\u05de\u05dc.",
-                    "name": "\u05de\u05e6\u05d1"
-                }
-            },
             "name": "\u05de\u05ea\u05d2 \u05d4\u05d2\u05d3\u05e8\u05ea \u05de\u05d7\u05d9\u05e8 \u05d7\u05e9\u05de\u05dc"
         },
         "switch_set_wifi_led_off": {
             "description": "\u05de\u05db\u05d1\u05d4 \u05d0\u05ea \u05e0\u05d5\u05e8\u05d9\u05ea \u05d4-Wi-Fi \u05e9\u05dc \u05de\u05ea\u05d2.",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea Xiaomi Home.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                }
-            },
             "name": "\u05db\u05d9\u05d1\u05d5\u05d9 \u05e0\u05d5\u05e8\u05d9\u05ea \u05d4-Wi-Fi"
         },
         "switch_set_wifi_led_on": {
             "description": "\u05de\u05e4\u05e2\u05d9\u05dc \u05d0\u05ea \u05e0\u05d5\u05e8\u05d9\u05ea \u05d4-Wi-Fi \u05e9\u05dc \u05de\u05ea\u05d2.",
-            "fields": {
-                "entity_id": {
-                    "description": "\u05e9\u05dd \u05d4\u05d9\u05e9\u05d5\u05ea Xiaomi Home.",
-                    "name": "\u05de\u05d6\u05d4\u05d4 \u05d9\u05e9\u05d5\u05ea"
-                }
-            },
             "name": "\u05d4\u05e4\u05e2\u05dc\u05ea \u05e0\u05d5\u05e8\u05d9\u05ea \u05dc\u05d3 Wi-Fi"
         },
         "vacuum_clean_segment": {

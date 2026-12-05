@@ -109,13 +109,6 @@
                     "name": "Mode"
                 }
             }
-        },
-        "switch_set_power_price": {
-            "fields": {
-                "mode": {
-                    "name": "Mode"
-                }
-            }
         }
     }
 }
