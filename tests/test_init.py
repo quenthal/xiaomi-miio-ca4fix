@@ -2,6 +2,8 @@
 
 from collections.abc import Generator
 from datetime import timedelta
+import logging
+import threading
 from types import SimpleNamespace
 from typing import Any
 from unittest.mock import MagicMock, patch
@@ -46,8 +48,11 @@ def mock_ca4(monkeypatch: pytest.MonkeyPatch) -> Generator[MagicMock]:
     monkeypatch.setattr(resilience, "DISCOVERY_RETRY_DELAY_SEC", 0)
     device = MagicMock()
     device.ip = "ca4.invalid"
-    device.status.return_value = SimpleNamespace(
-        is_on=True, mode=OperationMode.Auto, target_humidity=50, humidity=40
+    # The integration wraps device.status, so tests drive this mock instead.
+    device.status_mock = device.status = MagicMock(
+        return_value=SimpleNamespace(
+            is_on=True, mode=OperationMode.Auto, target_humidity=50, humidity=40
+        )
     )
     with (
         patch(
@@ -99,13 +104,13 @@ async def test_single_discovery_failure_is_invisible(
 ) -> None:
     """A discovery failure that succeeds on retry keeps the entity available."""
     await _setup(hass)
-    good = mock_ca4.status.return_value
-    mock_ca4.status.side_effect = [DISCOVERY_FAILURE, good]
+    good = mock_ca4.status_mock.return_value
+    mock_ca4.status_mock.side_effect = [DISCOVERY_FAILURE, good]
 
     async_fire_time_changed(hass, dt_util.utcnow() + UPDATE_INTERVAL)
     await hass.async_block_till_done()
 
-    assert mock_ca4.status.call_count == 3
+    assert mock_ca4.status_mock.call_count == 3
     assert hass.states.get(ENTITY_ID).state == STATE_ON
 
 
@@ -114,7 +119,7 @@ async def test_unavailable_after_three_failed_cycles(
 ) -> None:
     """The entity keeps its state for two failed cycles, then goes unavailable."""
     await _setup(hass)
-    mock_ca4.status.side_effect = DISCOVERY_FAILURE
+    mock_ca4.status_mock.side_effect = DISCOVERY_FAILURE
     now = dt_util.utcnow()
 
     for cycle in (1, 2):
@@ -128,7 +133,7 @@ async def test_unavailable_after_three_failed_cycles(
     await hass.async_block_till_done()
     assert hass.states.get(ENTITY_ID).state == STATE_UNAVAILABLE
 
-    mock_ca4.status.side_effect = None
+    mock_ca4.status_mock.side_effect = None
     now += UPDATE_INTERVAL
     async_fire_time_changed(hass, now)
     await hass.async_block_till_done()
@@ -193,10 +198,10 @@ async def test_fast_recheck_after_failed_poll(
     entry = await _setup(hass, {CONF_SCAN_INTERVAL: 120})
     coordinator = entry.runtime_data.device_coordinator
     assert coordinator.update_interval == timedelta(seconds=120)
-    good = mock_ca4.status.return_value
+    good = mock_ca4.status_mock.return_value
     now = dt_util.utcnow()
 
-    mock_ca4.status.side_effect = DISCOVERY_FAILURE
+    mock_ca4.status_mock.side_effect = DISCOVERY_FAILURE
     now += timedelta(seconds=120)
     async_fire_time_changed(hass, now)
     await hass.async_block_till_done()
@@ -204,14 +209,14 @@ async def test_fast_recheck_after_failed_poll(
     assert coordinator.update_interval == UPDATE_INTERVAL
 
     # The recheck comes after the default interval, not the configured one.
-    calls = mock_ca4.status.call_count
+    calls = mock_ca4.status_mock.call_count
     now += UPDATE_INTERVAL
     async_fire_time_changed(hass, now)
     await hass.async_block_till_done()
-    assert mock_ca4.status.call_count > calls
+    assert mock_ca4.status_mock.call_count > calls
 
-    mock_ca4.status.side_effect = None
-    mock_ca4.status.return_value = good
+    mock_ca4.status_mock.side_effect = None
+    mock_ca4.status_mock.return_value = good
     now += UPDATE_INTERVAL
     async_fire_time_changed(hass, now)
     await hass.async_block_till_done()
@@ -227,3 +232,76 @@ async def test_setup_logs_no_deprecation_warnings(
 
     assert "deprecated" not in caplog.text
     assert "DeviceInfo[" not in caplog.text
+
+
+async def test_outage_logged_once(
+    hass: HomeAssistant, mock_ca4: MagicMock, caplog: pytest.LogCaptureFixture
+) -> None:
+    """An outage logs one error naming host and cause, and one recovery."""
+    await _setup(hass)
+    caplog.clear()
+    mock_ca4.status_mock.side_effect = DISCOVERY_FAILURE
+    now = dt_util.utcnow()
+
+    for _ in range(5):
+        now += UPDATE_INTERVAL
+        async_fire_time_changed(hass, now)
+        await hass.async_block_till_done()
+    assert hass.states.get(ENTITY_ID).state == STATE_UNAVAILABLE
+
+    problems = [r for r in caplog.records if r.levelno >= logging.WARNING]
+    assert len(problems) == 1
+    assert "ca4.invalid: DeviceException: Unable to discover" in problems[0].message
+
+    mock_ca4.status_mock.side_effect = None
+    now += UPDATE_INTERVAL
+    async_fire_time_changed(hass, now)
+    await hass.async_block_till_done()
+    assert hass.states.get(ENTITY_ID).state == STATE_ON
+    assert "data recovered" in caplog.text
+
+
+async def test_poll_refused_while_timed_out_request_runs(
+    hass: HomeAssistant,
+    mock_ca4: MagicMock,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """After a timeout the next poll is refused until the old request ends."""
+    await _setup(hass)
+    good = mock_ca4.status_mock.return_value
+    release = threading.Event()
+    calls: list[str] = []
+
+    def slow_status() -> Any:
+        calls.append("status")
+        release.wait(5)
+        return good
+
+    monkeypatch.setattr("custom_components.xiaomi_miio.POLLING_TIMEOUT_SEC", 0.05)
+    mock_ca4.status_mock.side_effect = slow_status
+    now = dt_util.utcnow()
+
+    # The first poll times out; its request keeps running in the executor.
+    now += UPDATE_INTERVAL
+    async_fire_time_changed(hass, now)
+    await hass.async_block_till_done()
+    # The second poll is refused without calling the device again.
+    now += UPDATE_INTERVAL
+    async_fire_time_changed(hass, now)
+    await hass.async_block_till_done()
+    assert calls == ["status"]
+    assert hass.states.get(ENTITY_ID).state == STATE_ON
+
+    release.set()
+    await hass.async_add_executor_job(lambda: None)
+    mock_ca4.status_mock.side_effect = None
+    now += UPDATE_INTERVAL
+    async_fire_time_changed(hass, now)
+    await hass.async_block_till_done()
+    assert hass.states.get(ENTITY_ID).state == STATE_ON
+    assert entry_coordinator(hass).last_update_success
+
+
+def entry_coordinator(hass: HomeAssistant) -> Any:
+    """Return the coordinator of the only config entry."""
+    return hass.config_entries.async_entries(DOMAIN)[0].runtime_data.device_coordinator

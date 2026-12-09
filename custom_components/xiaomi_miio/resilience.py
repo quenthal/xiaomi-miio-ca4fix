@@ -5,6 +5,10 @@ next successful poll, one update interval later. The wrapper below retries a
 failed device discovery once and keeps the last known state for a few
 consecutive failures before the failure is passed on to the coordinator.
 
+Failed polls inside the grace period are only logged at debug level. When
+the device does become unavailable, the coordinator logs one error with the
+host and the failure type, and one info message when it recovers.
+
 The polling interval can be made longer in the integration options; after a
 failed poll the device is checked again at the default interval.
 """
@@ -15,6 +19,7 @@ import asyncio
 from collections.abc import Callable, Coroutine, Mapping
 from datetime import timedelta
 import logging
+import threading
 from typing import Any
 
 from construct.core import ConstError
@@ -53,11 +58,57 @@ def _is_discovery_failure(error: BaseException) -> bool:
     )
 
 
+def describe_failure(error: BaseException) -> str:
+    """Describe a failed poll, including the error type.
+
+    asyncio timeouts and some python-miio errors have an empty message, which
+    left the reason out of the log. An empty message is replaced by the cause
+    of the error, if there is one.
+    """
+    if isinstance(error, UpdateFailed) and error.__cause__ is not None:
+        error = error.__cause__
+    name = type(error).__name__
+    message = str(error)
+    if message:
+        return f"{name}: {message}"
+    if error.__cause__ is not None:
+        return f"{name} ({describe_failure(error.__cause__)})"
+    if isinstance(error, TimeoutError):
+        return f"{name}: no reply within the polling timeout"
+    return name
+
+
+def _serialize_status(device: Any) -> None:
+    """Refuse to start a status request while the previous one still runs.
+
+    The polling timeout only stops waiting for device.status(); the executor
+    thread keeps going through python-miio's own retries. Without this guard
+    the next poll could use the same, not thread-safe, protocol object at the
+    same time.
+    """
+    status = getattr(device, "status", None)
+    if status is None or getattr(status, "_ca4fix_serialized", False) is True:
+        return
+    lock = threading.Lock()
+
+    def serialized_status(*args: Any, **kwargs: Any) -> Any:
+        if not lock.acquire(blocking=False):
+            raise DeviceException("Previous status request is still running")
+        try:
+            return status(*args, **kwargs)
+        finally:
+            lock.release()
+
+    serialized_status._ca4fix_serialized = True  # type: ignore[attr-defined]
+    device.status = serialized_status
+
+
 def with_update_grace(
     update: Callable[[], Coroutine[Any, Any, Any]], device: Any
 ) -> Callable[[], Coroutine[Any, Any, Any]]:
     """Wrap a coordinator update method with a discovery retry and grace."""
     device_ip = getattr(device, "ip", "unknown")
+    _serialize_status(device)
     last_good_state: Any = None
     consecutive_failures = 0
     poll_result_listeners: list[Callable[[bool], None]] = []
@@ -96,41 +147,36 @@ def with_update_grace(
             consecutive_failures = min(
                 consecutive_failures + 1, MAX_CONSECUTIVE_UPDATE_FAILURES
             )
+            reason = describe_failure(ex)
 
-            if last_good_state is None:
-                # Nothing to fall back to before the first successful update.
+            if (
+                last_good_state is not None
+                and consecutive_failures < MAX_CONSECUTIVE_UPDATE_FAILURES
+            ):
                 _LOGGER.debug(
-                    "Xiaomi Miio update failed for %s before any successful update: %s",
-                    device_ip,
-                    ex,
-                )
-            elif consecutive_failures < MAX_CONSECUTIVE_UPDATE_FAILURES:
-                _LOGGER.warning(
                     "Xiaomi Miio update failure %s/%s for %s; "
                     "keeping last known state: %s",
                     consecutive_failures,
                     MAX_CONSECUTIVE_UPDATE_FAILURES,
                     device_ip,
-                    ex,
+                    reason,
                 )
                 return last_good_state
-            else:
-                _LOGGER.error(
-                    "Xiaomi Miio update failure %s/%s for %s; "
-                    "device will be marked unavailable: %s",
-                    consecutive_failures,
-                    MAX_CONSECUTIVE_UPDATE_FAILURES,
-                    device_ip,
-                    ex,
-                )
 
-            if isinstance(ex, UpdateFailed):
-                raise
-            raise UpdateFailed(ex) from ex
+            # The coordinator logs this once when the device becomes
+            # unavailable, and logs the recovery.
+            _LOGGER.debug(
+                "Xiaomi Miio update failure %s/%s for %s: %s",
+                consecutive_failures,
+                MAX_CONSECUTIVE_UPDATE_FAILURES,
+                device_ip,
+                reason,
+            )
+            raise UpdateFailed(f"{device_ip}: {reason}") from ex
 
-        if consecutive_failures and last_good_state is not None:
-            _LOGGER.info(
-                "Xiaomi Miio device %s recovered after %s failed update cycle(s)",
+        if consecutive_failures:
+            _LOGGER.debug(
+                "Xiaomi Miio device %s answered again after %s failed update cycle(s)",
                 device_ip,
                 consecutive_failures,
             )

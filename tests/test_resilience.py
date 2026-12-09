@@ -1,6 +1,8 @@
 """Tests for the discovery retry and update grace period."""
 
 from collections.abc import Callable, Coroutine
+import logging
+import threading
 from types import SimpleNamespace
 from typing import Any
 from unittest.mock import AsyncMock
@@ -20,6 +22,14 @@ def _update_failed(message: str) -> UpdateFailed:
     try:
         raise UpdateFailed(message) from DeviceException(message)
     except UpdateFailed as err:
+        return err
+
+
+def _chained(error: Exception, cause: Exception) -> Exception:
+    """Return error raised from cause, as python-miio does."""
+    try:
+        raise error from cause
+    except type(error) as err:
         return err
 
 
@@ -105,7 +115,7 @@ async def test_failures_stay_unavailable_until_success(
             await wrapped()
 
     assert await wrapped() == "back"
-    assert "recovered after 3 failed update cycle(s)" in caplog.text
+    assert "answered again after 3 failed update cycle(s)" in caplog.text
     # The counter was reset, so the next failure is graced again.
     assert await wrapped() == "back"
 
@@ -140,3 +150,71 @@ async def test_programming_errors_not_hidden() -> None:
     await wrapped()
     with pytest.raises(KeyError):
         await wrapped()
+
+
+@pytest.mark.parametrize(
+    ("error", "expected"),
+    [
+        (TimeoutError(), "TimeoutError: no reply within the polling timeout"),
+        (_update_failed(DISCOVERY_FAILURE), f"DeviceException: {DISCOVERY_FAILURE}"),
+        (UpdateFailed("plain"), "UpdateFailed: plain"),
+        (OSError(), "OSError"),
+        (
+            _chained(DeviceException(), OSError("Network is unreachable")),
+            "DeviceException (OSError: Network is unreachable)",
+        ),
+    ],
+)
+def test_describe_failure(error: Exception, expected: str) -> None:
+    """The failure type is part of the log text, also for empty messages."""
+    assert resilience.describe_failure(error) == expected
+
+
+async def test_graced_failures_not_logged_above_debug(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Failures inside the grace period do not reach the default log."""
+    update = AsyncMock(side_effect=["good", TimeoutError(), TimeoutError(), "good"])
+    wrapped = _wrap(update)
+
+    for _ in range(4):
+        await wrapped()
+
+    assert not [r for r in caplog.records if r.levelno > logging.DEBUG]
+
+
+async def test_unavailable_failure_names_host_and_type() -> None:
+    """The error passed to the coordinator says which device failed and why."""
+    update = AsyncMock(side_effect=["good"] + [TimeoutError()] * 3)
+    wrapped = _wrap(update)
+
+    for _ in range(3):
+        await wrapped()
+    with pytest.raises(UpdateFailed, match=r"^ca4\.invalid: TimeoutError"):
+        await wrapped()
+
+
+def test_overlapping_status_requests_refused() -> None:
+    """A status request is refused while the previous one is still running."""
+    started = threading.Event()
+    release = threading.Event()
+
+    def slow_status() -> str:
+        started.set()
+        release.wait(5)
+        return "state"
+
+    device = SimpleNamespace(ip="ca4.invalid", status=slow_status)
+    resilience.with_update_grace(AsyncMock(), device)
+    results: list[str] = []
+    worker = threading.Thread(target=lambda: results.append(device.status()))
+    worker.start()
+    started.wait(5)
+
+    with pytest.raises(DeviceException, match="still running"):
+        device.status()
+
+    release.set()
+    worker.join(5)
+    assert results == ["state"]
+    assert device.status() == "state"

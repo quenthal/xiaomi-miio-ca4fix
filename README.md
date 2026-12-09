@@ -59,6 +59,10 @@ handshake, and answers normally a moment later.
    noticed within about 45 seconds even with a long interval. State changes
    made outside Home Assistant (buttons on the device, the Mi Home app) show up
    one polling interval later.
+6. **No overlapping status requests.** When a poll times out, python-miio
+   keeps retrying in the background. The next poll is refused immediately
+   (and counted as a failed poll) until that request has finished, instead of
+   using the same connection from two threads at once.
 
 Only communication errors are tolerated (`DeviceException`, timeouts,
 `OSError`, `ConstError`); programming errors still surface normally.
@@ -100,13 +104,22 @@ before installing, so no stale files are left behind.
 
 ## Logging
 
-| Level   | Message                                                                 | Meaning                                                    |
-| ------- | ----------------------------------------------------------------------- | ---------------------------------------------------------- |
-| DEBUG   | `Temporary Xiaomi Miio discovery failure for … retrying status once`    | Discovery retry; usually succeeds and is not visible       |
-| DEBUG   | `Malformed miIO response for read command … retrying once`              | Malformed reply retried                                    |
-| WARNING | `Xiaomi Miio update failure 1/3 (2/3) for …; keeping last known state` | Poll and retry failed, last known state kept               |
-| ERROR   | `Xiaomi Miio update failure 3/3 for …; device will be marked unavailable` | Real outage, device is unavailable                       |
-| INFO    | `Xiaomi Miio device … recovered after … failed update cycle(s)`         | Device answers again                                       |
+At the default log level an outage produces two lines: one error when the
+device becomes unavailable and one info message when it answers again. Failed
+polls that the grace period covers are only logged at debug level.
+
+| Level   | Message                                                                  | Meaning                                              |
+| ------- | ------------------------------------------------------------------------ | ---------------------------------------------------- |
+| ERROR   | `Error fetching zhimi.humidifier.ca4 data: <host>: <ErrorType>: <reason>` | Third failed poll in a row; the device is unavailable |
+| INFO    | `Fetching zhimi.humidifier.ca4 data recovered`                           | The device answers again                             |
+| DEBUG   | `Xiaomi Miio update failure 1/3 (2/3) for …; keeping last known state`   | Poll failed, last known state kept                   |
+| DEBUG   | `Temporary Xiaomi Miio discovery failure for … retrying status once`     | Discovery retry; usually succeeds                    |
+| DEBUG   | `Malformed miIO response for read command … retrying once`               | Malformed reply retried                              |
+| DEBUG   | `Xiaomi Miio device … answered again after … failed update cycle(s)`     | First successful poll after failures                 |
+
+`<ErrorType>` tells the failures apart, for example `TimeoutError` (no reply
+within the 10 s polling timeout) or `DeviceException: Unable to discover the
+device …` (no reply to the handshake).
 
 The logger is `custom_components.xiaomi_miio`, not
 `homeassistant.components.xiaomi_miio`; update any `logger:` filters
