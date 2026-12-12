@@ -131,3 +131,56 @@ def test_real_send_signature_is_supported() -> None:
     miio_patch.install_patch()
 
     assert getattr(MiIOProtocol.send, miio_patch._PATCH_MARKER, False)
+
+
+def _send_seeing_discovered(fake_send: MagicMock, protocol: MiIOProtocol) -> bool:
+    """Send a command and return the session state the real send would see."""
+    seen: list[bool] = []
+    fake_send.side_effect = lambda *args: seen.append(protocol._discovered) or ["ok"]
+    protocol.send("get_properties", [])
+    return seen[0]
+
+
+def test_idle_lazy_session_handshakes_again(
+    fake_send: MagicMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """After an idle period a lazy session is marked for a new handshake."""
+    clock = [1000.0]
+    monkeypatch.setattr(miio_patch.time, "monotonic", lambda: clock[0])
+    protocol = MiIOProtocol("ca4.invalid", "0" * 32, lazy_discover=True)
+    protocol._discovered = True
+
+    # No reply seen yet: handshake.
+    assert _send_seeing_discovered(fake_send, protocol) is False
+    protocol._discovered = True
+    clock[0] += miio_patch.IDLE_HANDSHAKE_SEC - 1
+    assert _send_seeing_discovered(fake_send, protocol) is True
+    clock[0] += miio_patch.IDLE_HANDSHAKE_SEC + 1
+    assert _send_seeing_discovered(fake_send, protocol) is False
+
+
+def test_failed_send_does_not_refresh_session(
+    fake_send: MagicMock, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Only a reply counts as activity on the session."""
+    clock = [1000.0]
+    monkeypatch.setattr(miio_patch.time, "monotonic", lambda: clock[0])
+    protocol = MiIOProtocol("ca4.invalid", "0" * 32, lazy_discover=True)
+    protocol._discovered = True
+    protocol.send("get_properties", [])
+
+    clock[0] += miio_patch.IDLE_HANDSHAKE_SEC + 1
+    fake_send.side_effect = DeviceException("No response from the device")
+    with pytest.raises(DeviceException):
+        protocol.send("set_properties", [])
+    protocol._discovered = True
+
+    assert _send_seeing_discovered(fake_send, protocol) is False
+
+
+def test_non_lazy_session_untouched(fake_send: MagicMock) -> None:
+    """Without lazy discovery python-miio already handshakes every time."""
+    protocol = MiIOProtocol("ca4.invalid", "0" * 32, lazy_discover=False)
+    protocol._discovered = True
+
+    assert _send_seeing_discovered(fake_send, protocol) is True

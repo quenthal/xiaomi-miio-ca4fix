@@ -339,10 +339,12 @@
       "init": {
         "data": {
           "cloud_subdevices": "Use Xiaomi Home service to get connected subdevices",
-          "scan_interval": "Polling interval (seconds)"
+          "scan_interval": "Polling interval (seconds)",
+          "handshake_every_command": "Handshake before every command"
         },
         "data_description": {
-          "scan_interval": "How often the device state is read, 15–600 seconds. After a failed read the device is checked again every 15 seconds until it answers."
+          "scan_interval": "How often the device state is read, 15–600 seconds. After a failed read the device is checked again every 15 seconds until it answers.",
+          "handshake_every_command": "Off: the device is greeted once and again only when it stops answering. On: before every command, as the core integration does for most models. Try On if this device keeps timing out."
         }
       }
     }

@@ -14,7 +14,6 @@ from miio.miioprotocol import MiIOProtocol
 import pytest
 from pytest_homeassistant.common import (
     MockConfigEntry,
-    async_fire_time_changed,
 )
 
 from custom_components.xiaomi_miio import UPDATE_INTERVAL, miio_patch, resilience
@@ -23,6 +22,7 @@ from custom_components.xiaomi_miio.const import (
     DOMAIN,
     MODEL_AIRHUMIDIFIER_CA4,
 )
+from custom_components.xiaomi_miio.resilience import CONF_HANDSHAKE_EVERY_COMMAND
 from homeassistant.const import (
     CONF_DEVICE,
     CONF_HOST,
@@ -36,7 +36,6 @@ from homeassistant.const import (
 )
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType, InvalidData
-from homeassistant.util import dt as dt_util
 
 ENTITY_ID = "humidifier.test_ca4"
 DISCOVERY_FAILURE = DeviceException("Unable to discover the device ca4.invalid")
@@ -89,6 +88,16 @@ async def _setup(
     return entry
 
 
+async def _poll(hass: HomeAssistant) -> None:
+    """Run one scheduled poll of the only device coordinator.
+
+    Calling the refresh directly avoids depending on the coordinator's
+    randomised timer offset.
+    """
+    await entry_coordinator(hass).async_refresh()
+    await hass.async_block_till_done()
+
+
 async def test_setup_installs_protocol_patch(
     hass: HomeAssistant, mock_ca4: MagicMock
 ) -> None:
@@ -107,8 +116,7 @@ async def test_single_discovery_failure_is_invisible(
     good = mock_ca4.status_mock.return_value
     mock_ca4.status_mock.side_effect = [DISCOVERY_FAILURE, good]
 
-    async_fire_time_changed(hass, dt_util.utcnow() + UPDATE_INTERVAL)
-    await hass.async_block_till_done()
+    await _poll(hass)
 
     assert mock_ca4.status_mock.call_count == 3
     assert hass.states.get(ENTITY_ID).state == STATE_ON
@@ -120,23 +128,16 @@ async def test_unavailable_after_three_failed_cycles(
     """The entity keeps its state for two failed cycles, then goes unavailable."""
     await _setup(hass)
     mock_ca4.status_mock.side_effect = DISCOVERY_FAILURE
-    now = dt_util.utcnow()
 
     for cycle in (1, 2):
-        now += UPDATE_INTERVAL
-        async_fire_time_changed(hass, now)
-        await hass.async_block_till_done()
+        await _poll(hass)
         assert hass.states.get(ENTITY_ID).state == STATE_ON, cycle
 
-    now += UPDATE_INTERVAL
-    async_fire_time_changed(hass, now)
-    await hass.async_block_till_done()
+    await _poll(hass)
     assert hass.states.get(ENTITY_ID).state == STATE_UNAVAILABLE
 
     mock_ca4.status_mock.side_effect = None
-    now += UPDATE_INTERVAL
-    async_fire_time_changed(hass, now)
-    await hass.async_block_till_done()
+    await _poll(hass)
     assert hass.states.get(ENTITY_ID).state == STATE_ON
 
 
@@ -199,27 +200,20 @@ async def test_fast_recheck_after_failed_poll(
     coordinator = entry.runtime_data.device_coordinator
     assert coordinator.update_interval == timedelta(seconds=120)
     good = mock_ca4.status_mock.return_value
-    now = dt_util.utcnow()
 
     mock_ca4.status_mock.side_effect = DISCOVERY_FAILURE
-    now += timedelta(seconds=120)
-    async_fire_time_changed(hass, now)
-    await hass.async_block_till_done()
+    await _poll(hass)
     assert hass.states.get(ENTITY_ID).state == STATE_ON
     assert coordinator.update_interval == UPDATE_INTERVAL
 
     # The recheck comes after the default interval, not the configured one.
     calls = mock_ca4.status_mock.call_count
-    now += UPDATE_INTERVAL
-    async_fire_time_changed(hass, now)
-    await hass.async_block_till_done()
+    await _poll(hass)
     assert mock_ca4.status_mock.call_count > calls
 
     mock_ca4.status_mock.side_effect = None
     mock_ca4.status_mock.return_value = good
-    now += UPDATE_INTERVAL
-    async_fire_time_changed(hass, now)
-    await hass.async_block_till_done()
+    await _poll(hass)
     assert hass.states.get(ENTITY_ID).state == STATE_ON
     assert coordinator.update_interval == timedelta(seconds=120)
 
@@ -241,12 +235,9 @@ async def test_outage_logged_once(
     await _setup(hass)
     caplog.clear()
     mock_ca4.status_mock.side_effect = DISCOVERY_FAILURE
-    now = dt_util.utcnow()
 
     for _ in range(5):
-        now += UPDATE_INTERVAL
-        async_fire_time_changed(hass, now)
-        await hass.async_block_till_done()
+        await _poll(hass)
     assert hass.states.get(ENTITY_ID).state == STATE_UNAVAILABLE
 
     problems = [r for r in caplog.records if r.levelno >= logging.WARNING]
@@ -254,9 +245,7 @@ async def test_outage_logged_once(
     assert "ca4.invalid: DeviceException: Unable to discover" in problems[0].message
 
     mock_ca4.status_mock.side_effect = None
-    now += UPDATE_INTERVAL
-    async_fire_time_changed(hass, now)
-    await hass.async_block_till_done()
+    await _poll(hass)
     assert hass.states.get(ENTITY_ID).state == STATE_ON
     assert "data recovered" in caplog.text
 
@@ -279,25 +268,18 @@ async def test_poll_refused_while_timed_out_request_runs(
 
     monkeypatch.setattr("custom_components.xiaomi_miio.POLLING_TIMEOUT_SEC", 0.05)
     mock_ca4.status_mock.side_effect = slow_status
-    now = dt_util.utcnow()
 
     # The first poll times out; its request keeps running in the executor.
-    now += UPDATE_INTERVAL
-    async_fire_time_changed(hass, now)
-    await hass.async_block_till_done()
+    await _poll(hass)
     # The second poll is refused without calling the device again.
-    now += UPDATE_INTERVAL
-    async_fire_time_changed(hass, now)
-    await hass.async_block_till_done()
+    await _poll(hass)
     assert calls == ["status"]
     assert hass.states.get(ENTITY_ID).state == STATE_ON
 
     release.set()
     await hass.async_add_executor_job(lambda: None)
     mock_ca4.status_mock.side_effect = None
-    now += UPDATE_INTERVAL
-    async_fire_time_changed(hass, now)
-    await hass.async_block_till_done()
+    await _poll(hass)
     assert hass.states.get(ENTITY_ID).state == STATE_ON
     assert entry_coordinator(hass).last_update_success
 
@@ -305,3 +287,23 @@ async def test_poll_refused_while_timed_out_request_runs(
 def entry_coordinator(hass: HomeAssistant) -> Any:
     """Return the coordinator of the only config entry."""
     return hass.config_entries.async_entries(DOMAIN)[0].runtime_data.device_coordinator
+
+
+async def test_handshake_every_command_option(
+    hass: HomeAssistant, mock_ca4: MagicMock
+) -> None:
+    """Lazy discovery can be turned off for one device in its options."""
+    entry = await _setup(hass)
+
+    result = await hass.config_entries.options.async_init(entry.entry_id)
+    schema = result["data_schema"].schema
+    defaults = {str(key): key.default() for key in schema}
+    assert defaults[CONF_HANDSHAKE_EVERY_COMMAND] is False
+
+    await hass.config_entries.options.async_configure(
+        result["flow_id"], {CONF_HANDSHAKE_EVERY_COMMAND: True}
+    )
+    await hass.async_block_till_done()
+
+    assert entry.options[CONF_HANDSHAKE_EVERY_COMMAND] is True
+    assert mock_ca4.device_cls.call_args.kwargs["lazy_discover"] is False

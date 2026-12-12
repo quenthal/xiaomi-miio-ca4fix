@@ -1,5 +1,6 @@
 """Tests for the discovery retry and update grace period."""
 
+import asyncio
 from collections.abc import Callable, Coroutine
 import logging
 import threading
@@ -218,3 +219,32 @@ def test_overlapping_status_requests_refused() -> None:
     worker.join(5)
     assert results == ["state"]
     assert device.status() == "state"
+
+
+def test_describe_asyncio_timeout() -> None:
+    """asyncio.timeout's TimeoutError is described as a polling timeout."""
+    error = _chained(TimeoutError(), asyncio.CancelledError())
+
+    assert (
+        resilience.describe_failure(error)
+        == "TimeoutError: no reply within the polling timeout"
+    )
+
+
+async def test_busy_status_request_not_counted() -> None:
+    """A refused poll keeps the state and does not count as another failure."""
+    busy = _chained(
+        UpdateFailed("busy"), resilience.StatusRequestBusyError("still running")
+    )
+    update = AsyncMock(
+        side_effect=["good", TimeoutError(), busy, busy] + [TimeoutError()] * 2
+    )
+    wrapped = _wrap(update)
+
+    await wrapped()
+    assert await wrapped() == "good"  # failure 1/3
+    assert await wrapped() == "good"  # refused, not counted
+    assert await wrapped() == "good"  # refused, not counted
+    assert await wrapped() == "good"  # failure 2/3
+    with pytest.raises(UpdateFailed):
+        await wrapped()  # failure 3/3

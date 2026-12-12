@@ -50,19 +50,27 @@ handshake, and answers normally a moment later.
    `Unable to discover the device` errors come from these handshakes. The CA4
    now uses python-miio's lazy discovery, as the core integration already does
    for some fans and purifiers: the handshake is done once and repeated
-   automatically when the device stops answering. The configured host is used
-   directly; there is no network-wide discovery either way.
-5. **Adjustable polling interval.** Settings → Devices & services → Xiaomi
-   Home → the device's entry → **Configure** → *Polling interval (seconds)*,
-   15–600 s (default 15 s, as in core). After a failed poll the device is
-   checked again every 15 seconds until it answers, so an outage is still
-   noticed within about 45 seconds even with a long interval. State changes
-   made outside Home Assistant (buttons on the device, the Mi Home app) show up
-   one polling interval later.
+   automatically when the device stops answering, or when it has not answered
+   for 20 seconds (an idle CA4 stops answering on the old session, which made
+   long polling intervals time out). The configured host is used directly;
+   there is no network-wide discovery either way.
+   To go back to a handshake before every command for one device, turn on
+   *Handshake before every command* in its options (below).
+5. **Device options.** Settings → Devices & services → Xiaomi Home → the
+   device's entry → **Configure**:
+   - *Polling interval (seconds)*, 15–600 s (default 15 s, as in core). After
+     a failed poll the device is checked again every 15 seconds until it
+     answers, so an outage is still noticed within about 45 seconds even with
+     a long interval. State changes made outside Home Assistant (buttons on
+     the device, the Mi Home app) show up one polling interval later.
+   - *Handshake before every command* (default off for the CA4, on for models
+     without lazy discovery in core). Try it for a device that keeps timing
+     out.
 6. **No overlapping status requests.** When a poll times out, python-miio
    keeps retrying in the background. The next poll is refused immediately
-   (and counted as a failed poll) until that request has finished, instead of
-   using the same connection from two threads at once.
+   until that request has finished, instead of using the same connection from
+   two threads at once. A refused poll keeps the last known state and is not
+   counted as another failure.
 
 Only communication errors are tolerated (`DeviceException`, timeouts,
 `OSError`, `ConstError`); programming errors still surface normally.

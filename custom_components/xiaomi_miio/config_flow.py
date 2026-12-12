@@ -19,6 +19,7 @@ from homeassistant.core import callback
 from homeassistant.helpers.device_registry import format_mac
 from homeassistant.helpers.service_info.zeroconf import ZeroconfServiceInfo
 
+from . import LAZY_DISCOVER_FOR_MODEL
 from .const import (
     CONF_CLOUD_COUNTRY,
     CONF_CLOUD_PASSWORD,
@@ -37,7 +38,7 @@ from .const import (
     SetupException,
 )
 from .device import ConnectXiaomiDevice
-from .resilience import scan_interval_schema
+from .resilience import device_options_schema
 from .typing import XiaomiMiioConfigEntry
 
 _LOGGER = logging.getLogger(__name__)
@@ -102,7 +103,12 @@ class OptionsFlowHandler(OptionsFlowWithReload):
         )
         if self.config_entry.data.get(CONF_FLOW_TYPE) == CONF_DEVICE:
             settings_schema = settings_schema.extend(
-                scan_interval_schema(self.config_entry.options)
+                device_options_schema(
+                    self.config_entry.options,
+                    LAZY_DISCOVER_FOR_MODEL.get(
+                        self.config_entry.data.get(CONF_MODEL), False
+                    ),
+                )
             )
 
         return self.async_show_form(

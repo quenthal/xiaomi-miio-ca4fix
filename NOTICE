@@ -12,10 +12,11 @@ Changes made in this project:
 
 - custom_components/xiaomi_miio/__init__.py: installs the miIO protocol patch,
   wraps the default coordinator update method, enables lazy discovery for
-  zhimi.humidifier.ca4 and applies the polling interval option.
-- custom_components/xiaomi_miio/config_flow.py: polling interval option.
+  zhimi.humidifier.ca4 and applies the device options.
+- custom_components/xiaomi_miio/config_flow.py: device options (polling
+  interval, handshake before every command).
 - custom_components/xiaomi_miio/strings.json and translations/en.json,
-  translations/fi.json: texts for the polling interval option.
+  translations/fi.json: texts for the device options.
 - custom_components/xiaomi_miio/manifest.json: custom integration version,
   code owner, repository links and minimum requirement versions.
 - custom_components/xiaomi_miio/translations/: generated translation files

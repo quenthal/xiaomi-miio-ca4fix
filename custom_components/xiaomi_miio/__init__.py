@@ -80,7 +80,11 @@ from .const import (
 from .coordinator import UPDATE_INTERVAL, GatewayDeviceCoordinator
 from .gateway import ConnectXiaomiGateway
 from .miio_patch import install_patch
-from .resilience import configure_polling, with_update_grace
+from .resilience import (
+    configure_polling,
+    lazy_discover_for_entry,
+    with_update_grace,
+)
 from .services import async_setup_services
 from .typing import XiaomiMiioConfigEntry, XiaomiMiioRuntimeData
 
@@ -327,7 +331,9 @@ async def async_create_miio_device_and_coordinator(
     update_method = _async_update_data_default
     coordinator_class: type[DataUpdateCoordinator[Any]] = DataUpdateCoordinator
 
-    lazy_discover = LAZY_DISCOVER_FOR_MODEL.get(model, False)
+    lazy_discover = lazy_discover_for_entry(
+        entry.options, LAZY_DISCOVER_FOR_MODEL.get(model, False)
+    )
 
     if (
         model not in MODELS_HUMIDIFIER

@@ -36,6 +36,10 @@ _LOGGER = logging.getLogger(__name__)
 DISCOVERY_RETRY_DELAY_SEC = 0.25
 MAX_CONSECUTIVE_UPDATE_FAILURES = 3
 
+# Device option: handshake before every command instead of only once (lazy
+# discovery). The default follows the integration's per-model setting.
+CONF_HANDSHAKE_EVERY_COMMAND = "handshake_every_command"
+
 # Polling interval option of device config entries, in seconds.
 DEFAULT_SCAN_INTERVAL_SEC = int(UPDATE_INTERVAL.total_seconds())
 MIN_SCAN_INTERVAL_SEC = DEFAULT_SCAN_INTERVAL_SEC
@@ -71,11 +75,21 @@ def describe_failure(error: BaseException) -> str:
     message = str(error)
     if message:
         return f"{name}: {message}"
+    if isinstance(error, TimeoutError):
+        # asyncio.timeout raises TimeoutError from the CancelledError.
+        return f"{name}: no reply within the polling timeout"
     if error.__cause__ is not None:
         return f"{name} ({describe_failure(error.__cause__)})"
-    if isinstance(error, TimeoutError):
-        return f"{name}: no reply within the polling timeout"
     return name
+
+
+class StatusRequestBusyError(DeviceException):
+    """The previous status request of the device is still running."""
+
+
+def _is_busy(error: BaseException) -> bool:
+    cause = error.__cause__ if isinstance(error, UpdateFailed) else error
+    return isinstance(cause, StatusRequestBusyError)
 
 
 def _serialize_status(device: Any) -> None:
@@ -93,7 +107,7 @@ def _serialize_status(device: Any) -> None:
 
     def serialized_status(*args: Any, **kwargs: Any) -> Any:
         if not lock.acquire(blocking=False):
-            raise DeviceException("Previous status request is still running")
+            raise StatusRequestBusyError("Previous status request is still running")
         try:
             return status(*args, **kwargs)
         finally:
@@ -143,6 +157,15 @@ def with_update_grace(
         try:
             state = await _fetch_with_discovery_retry()
         except TRANSIENT_UPDATE_EXCEPTIONS as ex:
+            if _is_busy(ex) and last_good_state is not None:
+                # The timed-out request is already counted as a failure and
+                # ends with python-miio's own timeouts; do not count it twice.
+                _LOGGER.debug(
+                    "Xiaomi Miio status request for %s still running; "
+                    "keeping last known state",
+                    device_ip,
+                )
+                return last_good_state
             _notify(False)
             consecutive_failures = min(
                 consecutive_failures + 1, MAX_CONSECUTIVE_UPDATE_FAILURES
@@ -190,16 +213,27 @@ def with_update_grace(
     return async_update
 
 
-def scan_interval_schema(options: Mapping[str, Any]) -> dict[Any, Any]:
-    """Return the options flow field for the polling interval."""
+def lazy_discover_for_entry(options: Mapping[str, Any], model_default: bool) -> bool:
+    """Return whether to use lazy discovery for a device config entry."""
+    return not options.get(CONF_HANDSHAKE_EVERY_COMMAND, not model_default)
+
+
+def device_options_schema(
+    options: Mapping[str, Any], lazy_discover_default: bool
+) -> dict[Any, Any]:
+    """Return the options flow fields of a device config entry."""
     return {
+        probatio.Optional(
+            CONF_HANDSHAKE_EVERY_COMMAND,
+            default=not lazy_discover_for_entry(options, lazy_discover_default),
+        ): bool,
         probatio.Optional(
             CONF_SCAN_INTERVAL,
             default=options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL_SEC),
         ): probatio.All(
             probatio.Coerce(int),
             probatio.Range(min=MIN_SCAN_INTERVAL_SEC, max=MAX_SCAN_INTERVAL_SEC),
-        )
+        ),
     }
 
 

@@ -235,10 +235,12 @@
         "step": {
             "init": {
                 "data": {
-                    "scan_interval": "Kyselyv\u00e4li (sekuntia)"
+                    "scan_interval": "Kyselyv\u00e4li (sekuntia)",
+                    "handshake_every_command": "K\u00e4ttely ennen jokaista komentoa"
                 },
                 "data_description": {
-                    "scan_interval": "Kuinka usein laitteen tila luetaan, 15\u2013600 sekuntia. Ep\u00e4onnistuneen lukukerran j\u00e4lkeen laite tarkistetaan 15 sekunnin v\u00e4lein, kunnes se vastaa."
+                    "scan_interval": "Kuinka usein laitteen tila luetaan, 15\u2013600 sekuntia. Ep\u00e4onnistuneen lukukerran j\u00e4lkeen laite tarkistetaan 15 sekunnin v\u00e4lein, kunnes se vastaa.",
+                    "handshake_every_command": "Pois: laitteen kanssa k\u00e4tell\u00e4\u00e4n kerran ja uudelleen vain, kun se lakkaa vastaamasta. P\u00e4\u00e4ll\u00e4: ennen jokaista komentoa, kuten virallinen integraatio tekee useimmille malleille. Kokeile P\u00e4\u00e4ll\u00e4-asentoa, jos laite aikakatkeilee toistuvasti."
                 }
             }
         }

@@ -15,6 +15,6 @@
   "issue_tracker": "https://github.com/quenthal/xiaomi-miio-ca4fix/issues",
   "loggers": ["micloud", "miio"],
   "requirements": ["construct>=2.10.68", "micloud>=0.5", "python-miio>=0.5.12"],
-  "version": "2026.12.0-ca4fix.2",
+  "version": "2026.12.0-ca4fix.3",
   "zeroconf": ["_miio._udp.local."]
 }
